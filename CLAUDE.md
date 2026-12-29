@@ -11,6 +11,7 @@
 - The "Upload to test site" workflow (run by hand) sends the current version to newsite.upnorth.co.in. Login is in repository secrets.
 - Publish only when the owner asks. Never touch the old site at upnorth.co.in or its DNS.
 - This repository is public. Do not add private notes, hosting details or passwords.
+- **CKP Style 1** (also "TKP style 1") is the owner's template for every trek page. Read `docs/CKP-STYLE-1.md` in full before building or changing a trek page; it wins over older notes below.
 - "CKP" means Chanderkhani Pass (the owner also writes Chandrakhani; the site spells it Chanderkhani).
 - Owner's standing rule: every trek with more than one option (two, three, four or more) uses the same design and script as Chanderkhani Pass. Do not invent a new layout. Copy from `site/treks/chanderkhani-pass/index.html`:
   - `_astro/options.v2.css` in `<head>` and `_astro/options.v1.js` before `</body>` (rename a file if you change it, and update every page).

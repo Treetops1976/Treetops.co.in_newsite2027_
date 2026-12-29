@@ -1,0 +1,63 @@
+# CKP Style 1: the trek page template
+
+The owner's name for the trek page design approved on 29 Dec 2026 ("CKP style 1", also written "TKP style 1").
+Every further trek page is copied from it. Do not redesign, add or remove things unless the owner asks.
+
+**Reference pages (copy from these, they are the truth if this file and a page differ):**
+- Master, two options: `site/treks/chanderkhani-pass/index.html`
+- One option: `site/treks/rani-sui-lake/index.html`
+
+## Page order
+1. Hero: photo, breadcrumb, title, one-line description. Two or more options only: the "choose" link under it.
+2. Three-point strip: "Your group, no strangers added", "With our experienced team", "How we keep you safe".
+3. "Quick menu" side tab (`button.sidetab` + `dialog.sidenav`): Choose days (options only), Included, What to bring, Day by day, Photos.
+4. Two or more options only: `section.pk#options`, "How many days do you have?" (`pick.v2.css`): one plain button per option
+   (days, nights, how it starts, camps) and one elevation line per option, one way up: "back the same way". No bar charts.
+5. Intro text and trek photo beside "Trek details": grade gauge, season gauge, Days / Highest point / Longest day
+   (plus Climbing skill where known), then `#included`, `#excluded`, `#bring` accordions (`details.acc.tsec`).
+6. `div.tsec#days`: "Day by day" (below). Options only: the 6/5 style switch beside the heading, one section per option.
+7. `section.gal#photos` and its `dialog.gal-box`.
+8. "More treks" cards.
+
+## Removed by the owner: never bring back
+- Sticky bottom bar (`div.enq`: duration, facts, "Ask about this").
+- Row of four fact icons (`ul.facts`: days, height, season, grade).
+- Old height-profile strip and day blocks, "At a glance" table, column charts, notice blocks about the route.
+- Horizontal second menu.
+- Scroll-driven or pinned day-by-day; real-ground terrain version; solid shaded mountain version.
+
+## Day by day (`journey.v7.css` + `journey.v9.js`)
+- Dark panel: schematic contour mountain with ranges behind, story column on the left, big height figure, day bar.
+- **Changes only when a day is tapped.** Scrolling moves the page and nothing else. (Drag and arrow keys still turn/step.)
+- A plain walking hiker; a coach arrives at base camp on day 1, leaves on the departure day, and carries road stretches.
+  Never cartoonish or childish.
+- Markup:
+  - `section.jr` `data-stops='[["Naggar","1,650 m"],…]'`: each place once, in climbing order. Unknown height: `null`, never invent one.
+  - `data-pos`: [across, depth] per stop. Needed with more than 4 stops. A steep stretch must look steep:
+    raise the depth number of the upper stop; a flat-looking climb was rejected.
+  - `data-drive="0"`: the stretch from stop 0 to 1 is by road. Add `data-return="drive"` if vehicles also bring the group back.
+  - Each day: `article.jr-day` with `data-go` (stop numbers walked, in order, e.g. `3,4,3`), "Day N of M", `h3` title,
+    text, walking hours, and `[data-alt]` (the day's height).
+  - First day is arrival and last is departure (`data-go="0"`).
+  - Note line: "Schematic contours, not for navigation. Drag to turn." (+ "Long dashes: by road.")
+- Out-and-back treks go up and down the same way. Never put the start village at both ends. Check this from the itinerary.
+
+## Files each page loads
+- `<head>`: `Base.BUEE0gQ-.css`, `trek.v2.css`, `journey.v7.css`; options also `options.v2.css`, `pick.v2.css`.
+- Before `</body>`: `trek.v3.js`, `journey.v9.js`; options also `options.v1.js`. (The shared Base script stays as it is.)
+- Options: buttons carry `data-pick="N"`, anything that differs carries `data-opt="N"`; first button is the default.
+
+## Making a new trek page from an itinerary
+1. Read the whole document. Use only its facts; keep the page's existing included / bring lists if it has none, and say so.
+2. Compare with the current page and list every changed figure for the owner (days, height, season, places, spellings).
+3. Build the page as above. Gallery: this trek's own photos and base camp only, honest captions.
+4. Update the figures everywhere else: menu "N days" on every page, trek cards (`data-days`, `data-altitude`,
+   `data-season`, visible specs), `meta description` and `og:description`.
+5. Ask about anything the document leaves open (e.g. which road head). Do not guess silently.
+6. Test at 1440x800 and 390x760: tap every day, open the Quick menu, no errors, no sideways scroll; look at the screenshots.
+7. Publish (push to `main`), check the version and the page live, and tell the owner in plain words.
+
+## Owner's way of working
+- Plain-words explanations, results shown on the page. Small requests: change only what was asked.
+- "Revert" means restore that exact earlier version, with nothing else added or taken away.
+- No test-site uploads or offers of them.
