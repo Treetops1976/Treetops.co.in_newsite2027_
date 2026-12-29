@@ -7,7 +7,7 @@ The copy is also marked so search engines leave it out.
 
     python3 tools/build-pages.py /repository-name
 """
-import os, pathlib, re, shutil, sys
+import datetime, os, pathlib, re, shutil, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 base = (sys.argv[1] if len(sys.argv) > 1 else "").rstrip("/")
@@ -18,8 +18,11 @@ shutil.copytree(src, out, ignore=shutil.ignore_patterns(".htaccess"))
 # Version shown after "Higher, together": v1.01 is the second publish run, and each new run adds one.
 run = os.environ.get("GITHUB_RUN_NUMBER")
 version = f"v1.{int(run) - 1:02d}" if run else "v1.dev"
+# Time of this publish, in India time (UTC+5:30, no daylight saving).
+ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+stamp = datetime.datetime.now(ist).strftime("%d %b %Y, %H:%M IST")
 place = '<span class="head-place">Higher, together</span>'
-badge = place.replace("</span>", f' <small style="text-transform:none;opacity:.6;margin-left:.5em">{version}</small></span>')
+badge = place.replace("</span>", f' <small style="text-transform:none;opacity:.6;margin-left:.5em;white-space:nowrap">{version} · {stamp}</small></span>')
 
 names = "|".join(re.escape(p.name) + ("/" if p.is_dir() else "") for p in src.iterdir() if not p.name.startswith("."))
 # "/_astro/..., url(/drawings/..., srcset ", /_astro/...", meta refresh "url=/treks/", and the home link "/"
