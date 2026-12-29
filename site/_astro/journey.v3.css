@@ -5,17 +5,10 @@
 .jr-box{display:flex;flex-direction:column;color:#fff;background:linear-gradient(#10151d,#1d2630 60%,#2b2a28);overflow:hidden}
 .jr-stage{display:grid;min-width:0}
 .jr-side{padding:22px 20px 8px;min-width:0}
-.jr-scene{display:none;position:relative;height:250px;min-width:0}
+.jr-scene{display:none;position:relative;height:300px;min-width:0;cursor:grab;touch-action:pan-y}
 .jr.on .jr-scene{display:block}
-.jr-scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.jr-far{fill:#ffffff0a}.jr-near{fill:#ffffff12}
-.jr-trail{fill:none;stroke:#fff8;stroke-width:2;stroke-dasharray:3 7}
-.jr-trail.drive{stroke-dasharray:12 8}
-.jr-lit{fill:none;stroke:var(--orange);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.jr-scene text{font:400 13px var(--sans);fill:#fff;text-anchor:middle}
-.jr-scene text tspan+tspan{font:400 11px var(--mono);fill:#fff9}
-.jr-stop{fill:#1d2630;stroke:#fffa;stroke-width:1.5}
-.jr-halo{fill:#e8932f55}.jr-walker{fill:#fff}
+.jr-scene:active{cursor:grabbing}
+.jr-scene canvas{position:absolute;inset:0;width:100%;height:100%}
 .jr-note{margin:0;padding:0 20px 10px;font:400 .625rem var(--mono);text-transform:uppercase;color:#fff8;text-align:right}
 .jr-days{display:grid;gap:28px;touch-action:pan-y}
 .jr.on .jr-days{gap:0}
@@ -47,3 +40,9 @@
 @media (prefers-reduced-motion:reduce){.jr.on .jr-day,.jr.on .jr-day.cur{transform:none;transition:none}}
 @media (width<700px){.jr-bar{padding-right:32px}}
 @media (width>=900px) and (height<700px){.jr{padding-block:16px}.jr-side{padding-top:18px}.jr-day .jr-big{font-size:3rem}.jr-day h3{font-size:1.25rem}.jr-day p{font-size:.9375rem}}
+/* scrolling walks the days: the box stays put while the page moves past it */
+.jr-track.pin{height:calc(var(--box) + var(--run))}
+.jr-track.pin .jr-box{position:sticky;top:var(--top);height:var(--box)}
+.jr-track.pin .jr-stage{flex:1;min-height:0}
+.jr-track.pin .jr-scene{height:auto;min-height:0}
+@media (width<900px){.jr-track.pin .jr-stage{grid-template-rows:auto minmax(0,1fr)}.jr-side{padding-top:14px}.jr-day .jr-big{font-size:2.5rem}.jr-day h3{font-size:1.25rem}.jr-day p{font-size:.9375rem;line-height:1.45}.jr-day .jr-meta{margin-top:10px}}
