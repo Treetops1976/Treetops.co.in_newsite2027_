@@ -17,7 +17,7 @@
   - Under the title, the "choose" link; then `section.pk` (`_astro/pick.v2.css`) headed "How many days do you have?": one plain `pk-opt` button per option (days, nights, how it starts, camps) and one `pk-graph` elevation line per option. No bar charts and no day-by-day tapping: the owner found that clunky. This replaces the older cards, bars and "At a glance" table. The elevation chart appears here only, not again under "Day by day".
   - `opt-switch` beside "Day by day" and in the bottom bar, one button per option, same order. The first button is the default.
   - Buttons carry `data-pick="N"` (N = number of days); day plan, height chart, figures and anything else that differs carry `data-opt="N"`.
-  - Every option gets its own route walk (map plus day cards): a terrain JSON with that option's camps, wrapped in `data-opt`. See `terrain/chanderkhani-5day.json`. Never leave an option without the map.
+  - "Day by day" is one section per option (`section.jr`, `_astro/journey.v1.css` and `.js`): a drawn contour map beside one day at a time, with numbered day buttons, next/back and swipe. Stops go in `data-stops`, each day's walk in `data-go`. Every option gets its own. This replaced the scroll-through route walk and the long day list, which the owner found unattractive.
   - Trek cards, menu and description show the range of days.
   - Two options with the same number of days would need the script extended first.
 - The owner's changes go to GitHub Pages only. Do not upload to the test site or offer to, unless asked.
