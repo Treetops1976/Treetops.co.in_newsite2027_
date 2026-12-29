@@ -1,0 +1,11 @@
+# UpNorth website
+
+`site/` is the website (built files, edited directly; there is no source project).
+
+- Preview: `python3 tools/serve.py`, then http://localhost:4321
+- Pushing to `main` publishes to GitHub Pages (`tools/build-pages.py` adjusts links; `site/` is unchanged).
+- After changing a file in `site/_astro/`, give it a new name and update every reference.
+- A change to shared content (header, footer, phone, facts) goes into every page that has it.
+- Nothing invented: no facts, quotes or figures the owner has not supplied.
+- Publish only when the owner asks. Never touch the old site at upnorth.co.in or its DNS.
+- This repository is public. Do not add private notes, hosting details or passwords.

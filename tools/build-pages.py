@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Copy site/ to _site/ for GitHub Pages. site/ itself is never changed.
+
+The site expects to sit at the top of its address. On Pages it sits in a folder
+(/<repository>/), so links that start with "/" get that folder put in front.
+The copy is also marked so search engines leave it out.
+
+    python3 tools/build-pages.py /repository-name
+"""
+import pathlib, re, shutil, sys
+
+root = pathlib.Path(__file__).resolve().parent.parent
+base = (sys.argv[1] if len(sys.argv) > 1 else "").rstrip("/")
+src, out = root / "site", root / "_site"
+shutil.rmtree(out, ignore_errors=True)
+shutil.copytree(src, out, ignore=shutil.ignore_patterns(".htaccess"))
+
+names = "|".join(re.escape(p.name) + ("/" if p.is_dir() else "") for p in src.iterdir() if not p.name.startswith("."))
+# "/_astro/..., url(/drawings/..., srcset ", /_astro/...", meta refresh "url=/treks/", and the home link "/"
+link = re.compile(r"""(?<=["'`(=\s])/(?=(?:%s)|["'`]|#)""" % names)
+
+for f in out.rglob("*"):
+    if not f.is_file() or f.suffix not in {".html", ".css", ".js", ".svg", ".json"} or f.name.startswith("three."):
+        continue
+    text = f.read_bytes().decode("utf-8")
+    if f.suffix == ".js":
+        # in scripts a lone "/" is usually not a link, so only rewrite real paths
+        new = re.sub(r"""(?<=["'`(=\s])/(?=(?:%s))""" % names, base + "/", text)
+        # the 3D loader builds addresses as "/" + "_astro/..."
+        new = new.replace("return`/`+", f"return`{base}/`+")
+    else:
+        new = link.sub(base + "/", text) if base else text
+        if f.suffix == ".html":
+            new = new.replace("<head>", '<head><meta name="robots" content="noindex,nofollow">', 1)
+    if new != text:
+        f.write_bytes(new.encode("utf-8"))
+(out / ".nojekyll").touch()
+print(f"Built {out} for base '{base or '/'}'")

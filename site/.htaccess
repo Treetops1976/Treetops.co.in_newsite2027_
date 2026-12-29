@@ -1,0 +1,76 @@
+# Made by scripts/build-live.mjs. Change that script or src/data/redirects.json, not this file.
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# Any other website on this hosting account: leave it alone
+RewriteCond %{HTTP_HOST} !^(www\.)?upnorth\.co\.in(:\d+)?$ [NC]
+RewriteRule ^ - [L]
+
+# Certificate renewal must stay reachable without https, and so must the page for a missing file
+RewriteRule ^(\.well-known/|404\.html$) - [L]
+
+# Addresses of the old WordPress site that have no page any more, such as /?p=123
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id|cat|tag|m|author|feed|s|attachment_id)= [NC]
+RewriteRule ^$ - [G,L]
+
+# Old addresses, six of them printed as QR codes
+RewriteRule ^package-category/trekking/?$ https://upnorth.co.in/treks/ [R=301,NE,L]
+RewriteRule ^package-category/cycling/?$ https://upnorth.co.in/cycling/ [R=301,NE,L]
+RewriteRule ^package-category/climbing-expeditions/?$ https://upnorth.co.in/climbing/ [R=301,NE,L]
+RewriteRule ^package-category/jeep-tours/?$ https://upnorth.co.in/jeep/ [R=301,NE,L]
+RewriteRule ^package/base-of-deo-tibba-chandertaal-trek-4480-mts/?$ https://upnorth.co.in/treks/base-of-deo-tibba/ [R=301,NE,L]
+RewriteRule ^package/beas-kund-trek-3660-mts/?$ https://upnorth.co.in/treks/beas-kund/ [R=301,NE,L]
+RewriteRule ^package/chanderkhani-pass-trek-3600-mts/?$ https://upnorth.co.in/treks/chanderkhani-pass/ [R=301,NE,L]
+RewriteRule ^package/mount-deo-tibba/?$ https://upnorth.co.in/climbing/deo-tibba/ [R=301,NE,L]
+RewriteRule ^package/dhana-kunnu-pass-3600-mts/?$ https://upnorth.co.in/treks/dhana-kunnu-pass/ [R=301,NE,L]
+RewriteRule ^package/bijli-mahadev-trek-2460-mts/?$ https://upnorth.co.in/treks/futasor-to-bijli-mahadev/ [R=301,NE,L]
+RewriteRule ^package/hamta-pass-chandertaal-lake-of-moon-trek-4270-mts/?$ https://upnorth.co.in/treks/hampta-pass-to-chandertaal/ [R=301,NE,L]
+RewriteRule ^package/hanuman-tibba/?$ https://upnorth.co.in/climbing/hanuman-tibba/ [R=301,NE,L]
+RewriteRule ^package/kanamoanamo/?$ https://upnorth.co.in/climbing/kanamo-peak/ [R=301,NE,L]
+RewriteRule ^package/day-rides-in-kullu-valley/?$ https://upnorth.co.in/cycling/kullu-valley-day-rides/ [R=301,NE,L]
+RewriteRule ^package/manali-leh-srinagar/?$ https://upnorth.co.in/jeep/leh-and-ladakh/ [R=301,NE,L]
+RewriteRule ^package/manali-leh-manali/?$ https://upnorth.co.in/jeep/leh-and-ladakh/ [R=301,NE,L]
+RewriteRule ^package/manali-leh-jeep-tours/?$ https://upnorth.co.in/jeep/leh-and-ladakh/ [R=301,NE,L]
+RewriteRule ^package/manali-to-chandertaal-lake-of-moon/?$ https://upnorth.co.in/cycling/manali-to-chandertaal/ [R=301,NE,L]
+RewriteRule ^package/manali-leh-khardungla-cycle-tour/?$ https://upnorth.co.in/cycling/manali-to-leh/ [R=301,NE,L]
+RewriteRule ^package/manirang/?$ https://upnorth.co.in/climbing/manirang/ [R=301,NE,L]
+RewriteRule ^package/rani-sui-lake-trek-3900-mts/?$ https://upnorth.co.in/treks/rani-sui-lake/ [R=301,NE,L]
+RewriteRule ^package/shimla-kinnour-spiti-manali-jeep-tours/?$ https://upnorth.co.in/jeep/trans-himalayan/ [R=301,NE,L]
+RewriteRule ^package/yunam-peak/?$ https://upnorth.co.in/climbing/yunam-peak/ [R=301,NE,L]
+RewriteRule ^package/hamta-pastures-trek-3700-mts/?$ https://upnorth.co.in/treks/ [R=301,NE,L]
+RewriteRule ^package/manali-spiti-valley-cycle-tour/?$ https://upnorth.co.in/cycling/ [R=301,NE,L]
+RewriteRule ^package/shimla-manali-cycle-tour/?$ https://upnorth.co.in/cycling/ [R=301,NE,L]
+RewriteRule ^package/shimla-kinnour-spiti-manali-bike-tours/?$ https://upnorth.co.in/plan/ [R=301,NE,L]
+RewriteRule ^package/manali-leh-bike-tours/?$ https://upnorth.co.in/plan/ [R=301,NE,L]
+RewriteRule ^package/kullu-manali-bike-tours/?$ https://upnorth.co.in/plan/ [R=301,NE,L]
+RewriteRule ^mountain-huts/?$ https://upnorth.co.in/base-camp/ [R=301,NE,L]
+RewriteRule ^tents/?$ https://upnorth.co.in/base-camp/ [R=301,NE,L]
+RewriteRule ^accommodations/?$ https://upnorth.co.in/base-camp/ [R=301,NE,L]
+RewriteRule ^see-do/?$ https://upnorth.co.in/base-camp/ [R=301,NE,L]
+RewriteRule ^workations/?$ https://upnorth.co.in/base-camp/ [R=301,NE,L]
+RewriteRule ^tariff/?$ https://upnorth.co.in/plan/ [R=301,NE,L]
+RewriteRule ^contact/?$ https://upnorth.co.in/plan/ [R=301,NE,L]
+RewriteRule ^services/?$ https://upnorth.co.in/ [R=301,NE,L]
+RewriteRule ^activities/?$ https://upnorth.co.in/ [R=301,NE,L]
+RewriteRule ^upcoming-treks/?$ https://upnorth.co.in/treks/ [R=301,NE,L]
+RewriteRule ^rules/?$ https://upnorth.co.in/terms/#house-rules [R=301,NE,L]
+RewriteRule ^disclaimer-policy/?$ https://upnorth.co.in/terms/ [R=301,NE,L]
+RewriteRule ^professional-studio/?$ https://upnorth.co.in/base-camp/ [R=301,NE,L]
+RewriteRule ^cycle-store/?$ https://upnorth.co.in/cycling/ [R=301,NE,L]
+RewriteRule ^adventure/treks/?$ https://upnorth.co.in/treks/ [R=301,NE,L]
+RewriteRule ^adventure/cycling/?$ https://upnorth.co.in/cycling/ [R=301,NE,L]
+RewriteRule ^adventure/expeditions/?$ https://upnorth.co.in/climbing/ [R=301,NE,L]
+RewriteRule ^adventure/jeep-tours/?$ https://upnorth.co.in/jeep/ [R=301,NE,L]
+RewriteRule ^adventure/motor-biking/?$ https://upnorth.co.in/plan/ [R=301,NE,L]
+RewriteRule ^adventure/angling/?$ https://upnorth.co.in/plan/ [R=301,NE,L]
+RewriteRule ^adventure/angling-2/?$ https://upnorth.co.in/plan/ [R=301,NE,L]
+
+# One address for every page: https, without www
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://upnorth.co.in/$1 [R=301,NE,L]
+</IfModule>
