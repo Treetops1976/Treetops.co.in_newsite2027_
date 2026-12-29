@@ -4,8 +4,78 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const fmt = m => `${Math.round(m).toLocaleString('en-US')} m`;
-  const W = 1.7, D = 1.15, NX = 96, NY = 68; // ground size and grid
+  const W = 2.6, D = 1.15, NX = 144, NY = 68; // ground size and grid
   const lift = m => (m - 2500) / 2400;
+
+  // A walker with pack and pole, feet at (x, y). `step` swings the legs; `face` is 1 right, -1 left.
+  function hiker(c, x, y, face, step, alpha) {
+    c.save(); c.globalAlpha = alpha; c.translate(x, y); c.scale(face * 1.15, 1.15);
+    c.fillStyle = 'rgba(232,147,47,.4)'; c.beginPath(); c.ellipse(0, 1, 13, 4, 0, 0, 7); c.fill();
+    const a = Math.sin(step) * 5, lean = 2;
+    const limb = (pts, width, colour) => { c.strokeStyle = colour; c.lineWidth = width; c.beginPath(); pts.forEach(([px, py], k) => k ? c.lineTo(px, py) : c.moveTo(px, py)); c.stroke(); };
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    c.shadowColor = '#10151d'; c.shadowBlur = 5;
+    limb([[0, -13], [-a * .5 - 1, -7], [-a - 1, 0]], 3.2, '#c9d0d8');
+    limb([[0, -13], [a * .5 + 2, -7], [a + 1, 0]], 3.2, '#fff');
+    limb([[0, -13], [lean, -22]], 5.5, '#fff');
+    c.fillStyle = '#E8932F'; c.beginPath(); c.roundRect(-7.5, -23.5, 7, 11, 3); c.fill();
+    limb([[lean, -21], [6, -16], [9, -17]], 2.2, '#fff');
+    limb([[9, -18], [11 + a * .3, 0]], 1.2, '#E8932F');
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(lean + 1, -27.5, 3.6, 0, 7); c.fill();
+    c.restore();
+  }
+  // A touring coach in side view, wheels on (x, y).
+  function bus(c, x, y, face, alpha) {
+    if (alpha <= 0) return;
+    c.save(); c.globalAlpha = alpha; c.translate(x, y); c.scale(face, 1);
+    c.shadowColor = '#10151d'; c.shadowBlur = 8;
+    c.fillStyle = '#f2f1ed'; c.beginPath(); c.roundRect(-27, -23, 54, 19, [4, 9, 3, 3]); c.fill();
+    c.shadowBlur = 0;
+    c.fillStyle = '#1d2630';
+    for (let k = 0; k < 4; k++) { c.beginPath(); c.roundRect(-23 + k * 10.5, -20, 8.5, 7, 1.5); c.fill(); }
+    c.beginPath(); c.roundRect(19.5, -20, 6, 10, [1, 5, 1, 1]); c.fill();
+    c.fillStyle = '#E8932F'; c.fillRect(-27, -10.5, 54, 2.2);
+    [-16, 16].forEach(wx => {
+      c.fillStyle = '#131313'; c.beginPath(); c.arc(wx, -3.5, 4.8, 0, 7); c.fill();
+      c.fillStyle = '#c9d0d8'; c.beginPath(); c.arc(wx, -3.5, 1.8, 0, 7); c.fill();
+    });
+    c.restore();
+  }
+  // Ranges behind the ground: [across, height] with the tall peaks towards the pass.
+  const RANGES = [
+    [.085, .0, [[0, .34], [.09, .52], [.17, .4], [.27, .66], [.36, .47], [.46, .74], [.55, .55], [.66, .98], [.74, .7], [.84, .9], [.92, .72], [1, .82]]],
+    [.13, .12, [[0, .2], [.12, .36], [.22, .26], [.34, .48], [.43, .34], [.56, .6], [.64, .44], [.75, .72], [.87, .5], [1, .62]]],
+  ];
+  function ranges(c, w, h, top, shift) {
+    const span = h - top;
+    RANGES.forEach(([fill, drop, peaks], layer) => {
+      const move = shift * (18 + layer * 22);
+      const pts = peaks.map(([x, z]) => [x * (w + 80) - 40 + move, h - span * (z * .9 - drop * .3)]);
+      // rough edges between the peaks
+      const edge = pts.flatMap((p, k) => {
+        const q = pts[k + 1];
+        if (!q) return [p];
+        return [0, 1, 2, 3].map(n => [p[0] + (q[0] - p[0]) * n / 4, p[1] + (q[1] - p[1]) * n / 4 + (n ? Math.sin(k * 5 + n * 2.6 + layer) * span * .022 : 0)]);
+      });
+      const shade = c.createLinearGradient(0, top, 0, h);
+      shade.addColorStop(0, `rgba(170,190,214,${fill + .06})`); shade.addColorStop(1, `rgba(170,190,214,${fill * .15})`);
+      c.fillStyle = shade; c.beginPath(); c.moveTo(-40, h);
+      edge.forEach(([x, y]) => c.lineTo(x, y));
+      c.lineTo(w + 40, h); c.fill();
+      c.strokeStyle = 'rgba(205,218,235,.28)'; c.lineWidth = 1; c.beginPath();
+      edge.forEach(([x, y], k) => k ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke();
+      // snow on the higher summits
+      pts.forEach(([x, y], k) => {
+        const a = pts[k - 1], b = pts[k + 1];
+        if (!a || !b || y > a[1] || y > b[1] || peaks[k][1] < .55) return;
+        const at = (to, f) => [x + (to[0] - x) * f, y + (to[1] - y) * f];
+        const l = at(a, .32), r = at(b, .3);
+        c.fillStyle = 'rgba(255,255,255,.2)'; c.beginPath(); c.moveTo(x, y);
+        [l, [(l[0] + x) / 2, l[1] - 3], [x, l[1] + 5], [(r[0] + x) / 2, r[1] - 4], r].forEach(p => c.lineTo(...p));
+        c.fill();
+      });
+    });
+  }
 
   // A schematic mountain: invented ground, shaped so the route passes each stop at its stated height.
   function ground(pos, rise) {
@@ -74,7 +144,7 @@
       return all.concat(b > a ? leg : leg.slice().reverse());
     }, []);
 
-    const paint = () => {
+    const paint = (now = 0) => {
       const w = scene.clientWidth, h = scene.clientHeight, r = Math.min(2, devicePixelRatio || 1);
       if (!w || !h) return;
       if (canvas.width !== Math.round(w * r) || canvas.height !== Math.round(h * r)) { canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); }
@@ -86,12 +156,15 @@
         return [xr * f, -(yr * Math.sin(tilt) + z * Math.cos(tilt)) * f, yr];
       };
       // keep every stop, and its label, inside the frame
+      const wide = innerWidth >= 900, story = sec.querySelector('.jr-side');
+      const L = wide ? story.offsetWidth - 20 : 0, T = wide ? 0 : story.offsetHeight - 10, H = h - T, cw = w - L;
       const at = pos.map((p, k) => raw(p[0], p[1], rise[k]));
       const xsA = at.map(p => p[0]), ysA = at.map(p => p[1]);
-      const sc = Math.min((w - (w < 500 ? 110 : 130)) / (Math.max(...xsA) - Math.min(...xsA)), (h - 96) / (Math.max(...ysA) - Math.min(...ysA)));
-      const ox = w / 2 - sc * (Math.max(...xsA) + Math.min(...xsA)) / 2, oy = h / 2 + 14 - sc * (Math.max(...ysA) + Math.min(...ysA)) / 2;
+      const sc = Math.min((cw - (w < 500 ? 110 : 190)) / (Math.max(...xsA) - Math.min(...xsA)), (H - (wide ? 140 : 110)) / (Math.max(...ysA) - Math.min(...ysA)));
+      const ox = L + cw / 2 + (wide ? 20 : 8) - sc * (Math.max(...xsA) + Math.min(...xsA)) / 2, oy = T + H / 2 + 20 - sc * (Math.max(...ysA) + Math.min(...ysA)) / 2;
       const pt = (x, y, m) => { const p = raw(x, y, m); return [ox + p[0] * sc, oy + p[1] * sc, p[2]]; };
 
+      ranges(ctx, w, h, T + 8, yaw);
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       levels.forEach(([z, seg]) => {
         const major = z % 500 === 0;
@@ -113,7 +186,7 @@
         if (major) {
           let pick = null;
           seg.forEach(([a]) => { if (Math.abs(a[0]) < W * .86 && Math.abs(a[1]) < D * .86 && (!pick || a[0] - a[1] > pick[0] - pick[1])) pick = a; });
-          if (pick) { const p = pt(pick[0], pick[1], z); ctx.font = '10px "DM Mono",monospace'; ctx.fillStyle = 'rgba(236,214,176,.6)'; ctx.textAlign = 'center'; ctx.fillText(fmt(z), p[0], p[1] - 3); }
+          if (pick) { const p = pt(pick[0], pick[1], z); ctx.font = '10px "DM Mono",monospace'; ctx.fillStyle = 'rgba(236,214,176,.6)'; ctx.textAlign = 'center'; if (p[1] < h - 40) ctx.fillText(fmt(z), p[0], p[1] - 3); }
         }
       });
       const line = list => { ctx.beginPath(); list.forEach((p, k) => { const q = pt(...p); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.stroke(); };
@@ -137,16 +210,45 @@
         ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(base[0], base[1]); ctx.stroke(); ctx.setLineDash([]);
         ctx.beginPath(); ctx.arc(p[0], p[1], 6, 0, 7); ctx.fillStyle = '#1d2630'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
         ctx.font = '13px "Host Grotesk",sans-serif';
-        const half = ctx.measureText(name).width / 2 + 6, x = clamp(p[0], half, w - half - (w < 500 ? 22 : 0)), y = p[1] - (alt ? 28 : 14);
+        const half = ctx.measureText(name).width / 2 + 6, x = clamp(p[0], half, w - half - (w < 500 ? 22 : 0)), y = p[1] - (alt ? 58 : 44);
         ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(16,21,29,.85)'; ctx.fillStyle = '#fff';
         ctx.font = '13px "Host Grotesk",sans-serif'; ctx.strokeText(name, x, y); ctx.fillText(name, x, y);
         if (alt) { ctx.font = '11px "DM Mono",monospace'; ctx.fillStyle = '#c7ccd3'; ctx.strokeText(alt, x, y + 14); ctx.fillText(alt, x, y + 14); }
       });
-      const p = pt(...here);
-      ctx.beginPath(); ctx.arc(p[0], p[1], 16, 0, 7); ctx.fillStyle = 'rgba(232,147,47,.35)'; ctx.fill();
-      ctx.beginPath(); ctx.arc(p[0], p[1], 7, 0, 7); ctx.fillStyle = '#fff'; ctx.fill();
-      if (walked < 1 && route.length) {
-        // live height while walking
+      const p = pt(...here), moving = walked < 1;
+      const next = route.length ? pt(...route[Math.min(route.length - 1, Math.floor(f * (route.length - 1)) + 2)]) : p;
+      const back = go[go.length - 1] < go[go.length - 2];
+      const face = !route.length ? 1 : moving && Math.abs(next[0] - p[0]) > .5 ? Math.sign(next[0] - p[0]) : back ? -1 : 1;
+      const home = pt(pos[0][0], pos[0][1], rise[0]), gate = [home[0] - 34, home[1] + 14], far = L + (wide ? 10 : -40);
+      const road = [far, Math.min(h - 8, gate[1] + 34)];
+      const ease = v => v * v * (3 - 2 * v);
+      const along = v => [road[0] + (gate[0] - road[0]) * v, road[1] + (gate[1] - road[1]) * v];
+      const arrival = i === 0, leaving = i === days.length - 1;
+      if (arrival || leaving) {
+        ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.5; ctx.setLineDash([12, 8]);
+        ctx.beginPath(); ctx.moveTo(...road); ctx.lineTo(...gate); ctx.lineTo(home[0], home[1]); ctx.stroke(); ctx.setLineDash([]);
+      }
+      if (arrival) {
+        // the coach pulls in, then our walker steps out
+        const v = ease(clamp(walked / .7)), q = along(v);
+        bus(ctx, q[0], q[1], 1, clamp(walked * 5));
+        const out = clamp((walked - .72) / .28);
+        if (out) hiker(ctx, gate[0] + (home[0] - gate[0]) * out, gate[1] + (home[1] - gate[1]) * out, 1, out < 1 ? now * .016 : 0, clamp(out * 3));
+      } else if (leaving) {
+        // back on board, and the coach leaves base camp
+        const board = clamp(walked / .25), v = ease(clamp((walked - .3) / .7)), q = along(1 - v);
+        if (board < 1) hiker(ctx, home[0] + (gate[0] - home[0]) * board, home[1] + (gate[1] - home[1]) * board, -1, now * .016, 1 - board * board);
+        bus(ctx, q[0], q[1], walked > .3 ? -1 : 1, still ? .9 : 1 - clamp((walked - .8) / .2));
+      } else {
+        // the stretch done by road is ridden, the rest walked
+        const riding = moving && route.length && go.length > 1 && Math.min(go[0], go[1]) === drive && f * (go.length - 1) < 1;
+        if (riding) bus(ctx, p[0], p[1], face, 1);
+        else hiker(ctx, p[0], p[1], face, moving ? now * .016 : 0, 1);
+      }
+
+      const leg = Math.min(go.length - 2, Math.floor(f * (go.length - 1)));
+      // live height, only between stops whose heights are known
+      if (walked < 1 && route.length && metres[go[leg]] && metres[go[leg + 1]]) {
         const label = fmt(Math.round(here[2] / 10) * 10), ly = Math.min(h - 24, p[1] + 20);
         ctx.font = '12px "DM Mono",monospace'; const tw = ctx.measureText(label).width + 14;
         ctx.fillStyle = '#E8932F'; ctx.fillRect(p[0] - tw / 2, ly, tw, 20); ctx.fillStyle = '#131313'; ctx.fillText(label, p[0], ly + 14);
@@ -155,11 +257,11 @@
 
     // draws only while something is moving
     const frame = now => {
-      const ms = 900 + go.length * 300;
+      const ms = i === 0 || i === days.length - 1 ? 3200 : 1200 + go.length * 550;
       walked = still ? 1 : clamp((now - t0) / ms);
       const goal = still ? -.12 : -.34 + .5 * scrolled + drag + hover;
       yaw += (goal - yaw) * (still ? 1 : .09);
-      paint();
+      paint(now);
       running = walked < 1 || Math.abs(goal - yaw) > .002;
       if (running) requestAnimationFrame(frame);
     };
@@ -175,20 +277,26 @@
 
     const headBottom = () => Math.max(0, document.querySelector('.head')?.getBoundingClientRect().bottom || 0);
     const pinned = () => track.classList.contains('pin');
+    let measured = 0;
     const measure = () => {
       if (!sec.offsetParent && !sec.getClientRects().length) return;
       const top = headBottom(), room = innerHeight - top - 8;
+      measured = top;
       track.style.setProperty('--top', `${top}px`);
       track.style.setProperty('--box', `${Math.round(Math.min(room, 640))}px`);
       track.style.setProperty('--run', `${Math.round(days.length * innerHeight * .38)}px`);
       track.classList.add('pin');
       // too short a screen to hold a whole day: leave it unpinned
-      if (stage.scrollHeight > stage.clientHeight + 2 || scene.clientHeight < 170) track.classList.remove('pin');
+      const story = sec.querySelector('.jr-side');
+      const room2 = innerWidth >= 900 ? stage.clientHeight : stage.clientHeight - story.offsetHeight;
+      if (stage.scrollHeight > stage.clientHeight + 2 || room2 < 170) track.classList.remove('pin');
       wake();
     };
     const progress = () => clamp((headBottom() - track.getBoundingClientRect().top) / Math.max(1, track.offsetHeight - box.offsetHeight));
     const onScroll = () => {
       if (!sec.getClientRects().length) return;
+      // the header is taller at the top of the page: size again before the panel is reached
+      if (Math.abs(headBottom() - measured) > 2 && track.getBoundingClientRect().top > headBottom()) measure();
       if (pinned()) {
         track.style.setProperty('--top', `${headBottom()}px`);
         scrolled = progress();

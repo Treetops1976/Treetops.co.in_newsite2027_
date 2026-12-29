@@ -46,3 +46,20 @@
 .jr-track.pin .jr-stage{flex:1;min-height:0}
 .jr-track.pin .jr-scene{height:auto;min-height:0}
 @media (width<900px){.jr-track.pin .jr-stage{grid-template-rows:auto minmax(0,1fr)}.jr-side{padding-top:14px}.jr-day .jr-big{font-size:2.5rem}.jr-day h3{font-size:1.25rem}.jr-day p{font-size:.9375rem;line-height:1.45}.jr-day .jr-meta{margin-top:10px}}
+/* the mountain fills the whole panel; the story sits on it and fades into it */
+.jr .jr-stage{position:relative;display:flex;flex-direction:column;grid-template-rows:none}
+.jr.on .jr-scene,.jr-track.pin .jr-scene{position:absolute;inset:0;height:auto;min-height:0}
+.jr .jr-side{position:relative;z-index:1}
+@media (width>=900px){
+  .jr .jr-stage{min-height:360px;justify-content:flex-start}
+  .jr-track.pin .jr-stage{min-height:0}
+  .jr .jr-side{flex:1;width:34%;min-width:310px;max-width:430px;padding:28px 40px 16px 28px;background:linear-gradient(90deg,#121821 0,#121821d9 72%,#12182100)}
+}
+@media (width<900px){
+  .jr .jr-stage{padding-bottom:260px}
+  .jr-track.pin .jr-stage{padding-bottom:0}
+}
+/* the note sits on the map, so the ground runs down to the day bar */
+.jr.on .jr-note{position:relative;z-index:1;margin-top:-26px;padding-bottom:10px;pointer-events:none}
+@media (width<700px){.jr.on .jr-note{margin-top:-38px}}
+@media (width>=900px) and (height<700px){.jr .jr-side{padding-top:14px;padding-bottom:8px}.jr-day .jr-big{font-size:2.5rem}.jr-day p{font-size:.875rem;line-height:1.5}.jr-day .jr-meta{margin-top:10px}}
