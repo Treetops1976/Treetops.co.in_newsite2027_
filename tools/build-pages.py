@@ -17,10 +17,10 @@ shutil.copytree(src, out, ignore=shutil.ignore_patterns(".htaccess"))
 
 # Version shown after "Higher, together": v1.01 is the second publish run, and each new run adds one.
 run = os.environ.get("GITHUB_RUN_NUMBER")
-version = f"v1.{int(run) - 1:02d}" if run else "v1.dev"
+version = os.environ.get("SITE_VERSION") or (f"v1.{int(run) - 1:02d}" if run else "v1.dev")
 # Time of this publish, in India time (UTC+5:30, no daylight saving).
 ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
-stamp = datetime.datetime.now(ist).strftime("%d %b %Y, %H:%M IST")
+stamp = os.environ.get("SITE_STAMP") or datetime.datetime.now(ist).strftime("%d %b %Y, %H:%M IST")
 place = '<span class="head-place">Higher, together</span>'
 badge = place.replace("</span>", f' <small style="text-transform:none;opacity:.6;margin-left:.5em;white-space:nowrap">{version} · {stamp}</small></span>')
 

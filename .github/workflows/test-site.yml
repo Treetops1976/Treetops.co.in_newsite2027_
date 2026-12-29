@@ -1,0 +1,44 @@
+name: Upload to test site
+# Runs only when someone presses "Run workflow". Uploads to newsite.upnorth.co.in, never the main site.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: test-site
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    env:
+      PAGES_URL: https://treetops1976.github.io/Treetops.co.in_newsite2027_/
+      TEST_URL: https://newsite.upnorth.co.in/
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with the same version and time as GitHub Pages
+        run: |
+          label=$(curl -fsS "$PAGES_URL?c=$GITHUB_RUN_ID" | grep -oP 'white-space:nowrap">\K[^<]+' | head -1)
+          SITE_VERSION="${label%% · *}" SITE_STAMP="${label#* · }" python3 tools/build-pages.py ""
+          echo "LABEL=$label" >> "$GITHUB_ENV"
+          # the test site keeps its own robots.txt, which blocks search engines
+          rm _site/robots.txt _site/.nojekyll
+          cp site/.htaccess _site/.htaccess
+          cp site/_astro/.htaccess _site/_astro/.htaccess
+      - name: Upload over encrypted FTP
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          run_ftp() {
+            lftp -c "set cmd:fail-exit yes; set ftp:ssl-force yes; set ftp:ssl-protect-data yes; set net:max-retries 3; open --env-password -u '$FTP_USERNAME' 'ftp://$FTP_SERVER'; $1"
+          }
+          listing=$(run_ftp "cls -1a")
+          # Stop unless the login lands in the test folder: it holds ver01/ and no WordPress
+          if ! grep -qE '(^|/)ver01/?$' <<<"$listing" || grep -qE 'wp-config|treetopscottage' <<<"$listing"; then
+            echo "This login does not open the test site folder. Nothing was uploaded."; exit 1
+          fi
+          # adds and replaces files; never deletes anything on the server
+          run_ftp "mirror -R --parallel=2 --no-perms _site/ ./"
+      - name: Check the test site shows this version
+        run: curl -fsS "$TEST_URL?c=$GITHUB_RUN_ID" | grep -F "$LABEL" > /dev/null && echo "Live - $LABEL"
