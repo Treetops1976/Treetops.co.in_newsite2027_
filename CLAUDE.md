@@ -21,4 +21,4 @@
   - Trek cards, menu and description show the range of days.
   - Two options with the same number of days would need the script extended first.
 - The owner's changes go to GitHub Pages only. Do not upload to the test site or offer to, unless asked.
-- Trek page side tab menu (owner rejected a horizontal second menu: it hides items on phones), "At a glance" table and photo gallery: `_astro/trek.v2.css` and `.js`, used on `site/treks/chanderkhani-pass/`. Gallery photos must really be of that trek or of base camp, with honest captions.
+- Trek page side tab, called "Quick menu" (owner rejected a horizontal second menu: it hides items on phones), "At a glance" table and photo gallery: `_astro/trek.v2.css` and `trek.v3.js`, used on `site/treks/chanderkhani-pass/`. Gallery photos must really be of that trek or of base camp, with honest captions.

@@ -2,7 +2,7 @@
 (() => {
   const tab = document.querySelector('.sidetab'), panel = document.querySelector('.sidenav');
   if (tab && panel) {
-    const links = [...panel.querySelectorAll('a')], name = tab.querySelector('span');
+    const links = [...panel.querySelectorAll('a')];
     const hero = document.querySelector('.hero'), end = document.getElementById('photos');
     let current;
     // the tab slides in once the opening picture has passed, and leaves after the last section
@@ -17,7 +17,6 @@
       if (now === current) return;
       current = now;
       links.forEach(a => a.setAttribute('aria-current', String(a === now)));
-      name.textContent = now ? now.textContent : 'Sections';
     };
     addEventListener('scroll', place, { passive: true });
     addEventListener('resize', place);
