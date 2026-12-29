@@ -63,10 +63,6 @@
 .jr.on .jr-note{position:relative;z-index:1;margin-top:-26px;padding-bottom:10px;pointer-events:none}
 @media (width<700px){.jr.on .jr-note{margin-top:-38px}}
 @media (width>=900px) and (height<700px){.jr .jr-side{padding-top:14px;padding-bottom:8px}.jr-day .jr-big{font-size:2.5rem}.jr-day p{font-size:.875rem;line-height:1.5}.jr-day .jr-meta{margin-top:10px}}
-/* solid contour mountain; only tapping a day changes it */
-.jr .jr-box{background:#15191e}
-.jr .jr-scene,.jr .jr-scene:active{cursor:default;touch-action:auto}
-.jr .jr-side{background:none;pointer-events:none}
-@media (width>=900px){.jr .jr-stage{min-height:440px}.jr .jr-side{background:linear-gradient(90deg,#15191e 0,#15191ee0 70%,#15191e00)}}
-@media (width<900px){.jr .jr-stage{padding-bottom:300px}}
-@media (width>=900px) and (height<700px){.jr .jr-stage{min-height:340px}}
+/* tap only: the panel keeps its size but never sticks or adds scrolling */
+.jr-track.pin{height:auto}
+.jr-track.pin .jr-box{position:relative;top:auto}
