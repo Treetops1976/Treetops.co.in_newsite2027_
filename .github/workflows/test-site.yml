@@ -30,6 +30,20 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          # Pasted values often carry a stray space or line break
+          trim() { printf '%s' "$1" | tr -d '\r\n' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//'; }
+          for v in FTP_SERVER FTP_USERNAME LFTP_PASSWORD; do
+            t=$(trim "${!v}")
+            [ "$t" = "${!v}" ] || echo "Note: $v had spaces or line breaks around it (ignored)"
+            export "$v=$t"
+          done
+          # yes/no facts only; the values themselves are never printed
+          case "$FTP_USERNAME" in
+            *@newsite.upnorth.co.in) echo "Username ends in @newsite.upnorth.co.in: yes" ;;
+            *@*) echo "Username has an @ but a different domain than newsite.upnorth.co.in" ;;
+            *) echo "Username is missing the @newsite.upnorth.co.in part" ;;
+          esac
+          case "$FTP_USERNAME" in deploy@*) echo "Username starts with deploy@: yes" ;; *) echo "Username starts with deploy@: no" ;; esac
           run_ftp() {
             lftp -c "set cmd:fail-exit yes; set ftp:ssl-force yes; set ftp:ssl-protect-data yes; set net:max-retries 3; open --env-password -u '$FTP_USERNAME' 'ftp://$FTP_SERVER'; $1"
           }
