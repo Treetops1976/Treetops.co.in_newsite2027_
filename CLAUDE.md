@@ -4,6 +4,7 @@
 
 - Preview: `python3 tools/serve.py`, then http://localhost:4321
 - Pushing to `main` publishes to GitHub Pages (`tools/build-pages.py` adjusts links; `site/` is unchanged).
+- The version after "Higher, together" is added at publish time by `tools/build-pages.py` from the run number. Do not type it into `site/`. Renaming the workflow file restarts the count.
 - After changing a file in `site/_astro/`, give it a new name and update every reference.
 - A change to shared content (header, footer, phone, facts) goes into every page that has it.
 - Nothing invented: no facts, quotes or figures the owner has not supplied.
