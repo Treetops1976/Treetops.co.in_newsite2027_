@@ -1,0 +1,86 @@
+/* Day by day: the real ground from Naggar to the pass, the mapped trail, and one day at a time. See CLAUDE.md. */
+.jr{padding-block:32px}
+.jr-head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:20px}
+.jr-head h2{margin:0}
+.jr-box{display:flex;flex-direction:column;position:relative;color:#fff;background:var(--night);overflow:hidden}
+.jr-stage{position:relative;display:flex;flex-direction:column;flex:1;min-height:0}
+.jr-scene{display:none;position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:pan-y}
+.jr.on .jr-scene{display:block}
+.jr-scene:active{cursor:grabbing}
+.jr-scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.jr-side{position:relative;z-index:2;padding:20px 20px 8px}
+.jr-days{display:grid;gap:28px;touch-action:pan-y}
+.jr.on .jr-days{gap:0}
+.jr-day>.label{margin:0 0 6px;color:var(--orange)}
+.jr-day h3{margin:0 0 8px;font-size:1.5rem;line-height:1.2;font-weight:400}
+.jr-day p{margin:0;font-size:.9375rem;line-height:1.5;color:#d3d0c7}
+.jr-day .jr-meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font:400 .75rem var(--mono);text-transform:uppercase;color:#a5a298}
+/* all days share one cell, so the panel never jumps in height */
+.jr.on .jr-day{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .2s}
+.jr.on .jr-day.cur{visibility:visible;opacity:1;transition:opacity .45s .1s}
+/* names and pins over the ground */
+.jr-tag,.jr-pin{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
+.jr-tag{text-align:center;white-space:nowrap;font-size:.875rem;line-height:1.25;text-shadow:0 0 12px var(--night),0 0 8px var(--night),0 0 4px var(--night),0 0 3px var(--night),0 0 2px var(--night),0 0 1px var(--night)}
+.jr-tag small{display:block;font:400 .6875rem var(--mono);color:#fff}
+.jr-dot{position:absolute;left:0;top:0;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--night);border:1.5px solid #fff;pointer-events:none}
+.jr-dot.done{background:var(--orange);border-color:var(--orange)}
+.jr-pin{width:30px;height:30px;margin:-15px;border-radius:50%;background:#fff;color:#131313;display:grid;place-items:center;box-shadow:0 0 0 5px #15171699;transition:opacity .35s}
+.jr-pin svg{width:19px;height:19px;grid-area:1/1;transition:opacity .25s}
+.jr-pin svg:last-child,.jr-pin.ride svg:first-child{opacity:0}
+.jr-pin.ride svg:last-child{opacity:1}
+/* soft shade, so the words read clearly where the ground runs behind them */
+.jr-scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#151716 0,#151716d9 24%,#15171600 46%)}
+@media (width>=900px){.jr-scene::after{background:radial-gradient(520px 200px at 100% 0,#151716d9 30%,#15171600),linear-gradient(90deg,#151716 0,#151716eb 22%,#15171699 32%,#15171600 46%)}}
+.jr-tag,.jr-pin,.jr-dot{z-index:1}
+/* readout */
+.jr-hud{display:none;position:absolute;z-index:2;right:20px;top:18px;text-align:right;pointer-events:none;text-shadow:0 0 12px var(--night),0 0 6px var(--night)}
+.jr.on .jr-hud{display:block}
+.jr-hud strong{display:block;font-weight:400;font-size:clamp(1.75rem,4vw,3.25rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.jr-hud span{display:block;margin-top:6px;font:400 .75rem var(--mono);text-transform:uppercase;color:#d3d0c7}
+/* height profile */
+.jr-profile{display:none;position:relative;z-index:2;margin:auto 20px 0;height:132px}
+.jr.on .jr-profile{display:block}
+.jr-profile svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.jr-profile .area{fill:#4a4b46;fill-opacity:.92}
+.jr-profile .lit{fill:var(--orange)}
+.jr-profile .edge{fill:none;stroke:#a5a298;stroke-width:1;vector-effect:non-scaling-stroke}
+.jr-profile .now{stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.jr-profile .stop{stroke:#fff6;stroke-width:1;stroke-dasharray:2 3;vector-effect:non-scaling-stroke}
+.jr-profile b{position:absolute;font:400 .6875rem var(--mono);color:#d3d0c7;white-space:nowrap;translate:-50% -100%;padding-bottom:4px;text-shadow:0 0 6px var(--night),0 0 3px var(--night)}
+.jr-profile b:first-of-type{translate:0 -100%}
+.jr-profile b:last-of-type{translate:-100% -100%}
+.jr-note{margin:0;padding:7px 20px 8px;font:400 .625rem/1.4 var(--mono);text-transform:uppercase;color:#a5a298;position:relative;z-index:2}
+.jr-note a{color:inherit}
+.jr-bar{display:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-top:1px solid #fff2}
+.jr.on .jr-bar{display:grid}
+.jr-bar button{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;padding:10px 8px;text-align:center;border-top:2px solid transparent;color:#a5a298;transition:color .3s,border-color .3s}
+.jr-bar button span{display:block;font:400 .75rem var(--mono);text-transform:uppercase;white-space:nowrap}
+.jr-bar button small{display:none;font-size:.875rem;line-height:1.3;margin-top:3px}
+.jr-bar button:hover{color:#fff}
+.jr-bar button[aria-current=step]{color:#fff;border-color:var(--orange)}
+.jr-bar button:focus-visible{outline:2px solid var(--orange);outline-offset:-4px}
+/* scrolling walks the days: the panel stays put while the page moves past it */
+.jr-track.pin{height:calc(var(--box) + var(--run))}
+.jr-track.pin .jr-box{position:sticky;top:var(--top);height:var(--box)}
+.jr-track:not(.pin) .jr-stage{min-height:560px}
+@media (width>=900px){
+  .jr-side{width:min(31%,360px);padding:26px 0 8px 28px}
+  .jr-hud{right:28px;top:24px}
+  .jr-profile,.jr-note{margin-inline:28px}.jr-note{padding-inline:0}
+  .jr-bar button{text-align:left;padding-inline:14px}
+  .jr-bar button:first-child{padding-left:28px}
+  .jr-bar button small{display:block}
+}
+@media (width<900px){
+  .jr-side{padding:14px 16px 0}
+  .jr-day h3{font-size:1.25rem;padding-right:120px}
+  .jr-day>.label{padding-right:120px}
+  .jr-day p{font-size:.875rem}
+  .jr-hud{right:16px;top:14px}
+  .jr-profile{height:58px;margin-inline:16px}
+  .jr-note{padding-inline:16px}
+  .jr-tag{font-size:.75rem}.jr-tag small{font-size:.625rem}
+  .jr-bar{padding-right:32px}.jr-bar button{padding-inline:0}.jr-bar button span{font-size:.6875rem}
+}
+@media (width>=900px) and (height<700px){.jr-side{padding-top:16px}.jr-day h3{font-size:1.25rem}.jr-day p{font-size:.875rem;line-height:1.45}.jr-profile{height:62px}.jr-hud{top:16px}}
+@media (prefers-reduced-motion:reduce){.jr.on .jr-day,.jr.on .jr-day.cur,.jr-pin,.jr-pin svg{transition:none}}
