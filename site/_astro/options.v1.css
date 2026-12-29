@@ -1,0 +1,29 @@
+/* Treks with more than one length. See CLAUDE.md. */
+[data-opt][hidden]{display:none!important}
+.opt-jump{color:#fff;font:400 .8125rem/1 var(--mono);text-transform:uppercase;text-decoration:underline;text-underline-offset:6px;display:inline-block;padding:14px 0}
+.opt-pick{padding-block:56px 8px;scroll-margin-top:140px}
+.opt-cards{display:grid;gap:16px;margin-top:28px}
+@media (width>=700px){.opt-cards{grid-template-columns:1fr 1fr}}
+.opt-card{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:18px;align-content:start;padding:24px;border:1px solid var(--rule);background:#fff;color:var(--ink);transition:background .3s,color .3s,transform .3s}
+.opt-card:hover{transform:translateY(-3px);border-color:var(--ink)}
+.opt-card:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.opt-card[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.opt-num{font-size:3.25rem;line-height:1}
+.opt-num small{font:400 .8125rem var(--mono);text-transform:uppercase;margin-left:10px}
+.opt-mark{font:400 .75rem var(--mono);text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.opt-mark::before{content:"";width:12px;height:12px;border-radius:50%;border:1px solid currentColor}
+.opt-card[aria-pressed=true] .opt-mark::before{background:var(--orange);border-color:var(--orange)}
+.opt-card[aria-pressed=false] .on-t,.opt-card[aria-pressed=true] .off-t{display:none}
+.opt-route{font-size:1.0625rem;line-height:1.45}
+.opt-facts{display:grid;gap:0;margin:0}
+.opt-facts span{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #8884;font:400 .8125rem var(--mono);text-transform:uppercase}
+.opt-switch{display:inline-flex;border:1px solid var(--ink)}
+.opt-switch button{all:unset;cursor:pointer;min-height:40px;padding:0 18px;font:400 .8125rem var(--mono);text-transform:uppercase;text-align:center}
+.opt-switch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.opt-switch button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.enq .opt-switch{margin-top:4px}
+.enq .opt-switch button{min-height:30px;padding:0 12px}
+.opt-note{background:var(--night);color:#fff;padding-block:48px}
+.opt-note p{max-width:48ch;margin-bottom:18px}
+.opt-facts b{font-weight:400}

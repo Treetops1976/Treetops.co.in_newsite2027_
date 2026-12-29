@@ -11,3 +11,6 @@
 - The "Upload to test site" workflow (run by hand) sends the current version to newsite.upnorth.co.in. Login is in repository secrets.
 - Publish only when the owner asks. Never touch the old site at upnorth.co.in or its DNS.
 - This repository is public. Do not add private notes, hosting details or passwords.
+- "CKP" means Chanderkhani Pass (the owner also writes Chandrakhani; the site spells it Chanderkhani).
+- A trek with more than one length: buttons carry `data-pick="N"`, parts that differ carry `data-opt="N"`, and the page loads `_astro/options.v1.css` and `.js`. The first button is the default. See `site/treks/chanderkhani-pass/`.
+- The owner's changes go to GitHub Pages only. Do not upload to the test site or offer to, unless asked.
