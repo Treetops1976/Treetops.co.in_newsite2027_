@@ -125,7 +125,7 @@
     const metres = stops.map(s => s[1] && Number(s[1].replace(/\D/g, '')));
     // a stop with no stated height sits halfway between its neighbours
     const rise = metres.map((m, k) => m || (metres[k - 1] + metres[k + 1]) / 2);
-    const n = stops.length, pos = stops.map((s, k) => [-1.15 + 2.2 * k / (n - 1), [-.5, -.05, -.28, .22][k] ?? 0]);
+    const n = stops.length, pos = JSON.parse(sec.dataset.pos ?? 'null') ?? stops.map((s, k) => [-1.15 + 2.2 * k / (n - 1), [-.5, -.05, -.28, .22][k] ?? 0]);
     const { height, levels } = ground(pos, rise);
     // each stretch as a winding line over the ground
     const legs = pos.slice(1).map((b, k) => {
