@@ -241,7 +241,10 @@
         bus(ctx, q[0], q[1], walked > .3 ? -1 : 1, still ? .9 : 1 - clamp((walked - .8) / .2));
       } else {
         // the stretch done by road is ridden, the rest walked
-        const riding = moving && route.length && go.length > 1 && Math.min(go[0], go[1]) === drive && f * (go.length - 1) < 1;
+        // data-return="drive": the road stretch is ridden on the way down too
+        const at = Math.min(go.length - 2, Math.floor(f * (go.length - 1)));
+        const riding = moving && route.length && go.length > 1 && Math.min(go[at], go[at + 1]) === drive
+          && (sec.dataset.return === 'drive' || at === 0 && go[0] < go[1]);
         if (riding) bus(ctx, p[0], p[1], face, 1);
         else hiker(ctx, p[0], p[1], face, moving ? now * .016 : 0, 1);
       }
