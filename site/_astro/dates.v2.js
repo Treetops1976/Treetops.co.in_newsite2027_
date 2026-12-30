@@ -39,7 +39,7 @@
     e.preventDefault();
     const n = count(), t = start(), name = who.value.trim();
     const text = ['Namaste UpNorth,', '', `Please send me the price for ${sec.dataset.trek}, ${n} days.`,
-      `Arrive at Naggar: ${long(t)}`, `Leave: ${long(t + (n - 1) * day)}`, `People: ${people.value}`, ...(name ? [`Name: ${name}`] : [])].join('\n');
+      `Arrive at Naggar: ${long(t)}`, `Leave: ${long(t + (n - 1) * day)}`, `People: ${people.value}`, `Name: ${name}`].join('\n');
     if (e.submitter?.value === 'email') location.href = `mailto:contact@upnorth.co.in?subject=${encodeURIComponent(`Price request: ${sec.dataset.trek}`)}&body=${encodeURIComponent(text)}`;
     else open(`https://wa.me/919816053370?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   });
