@@ -114,4 +114,4 @@ Load `space.v1.css`: an even, modest gap between parts (owner: large gaps looked
 
 **Cycling pages:** Manali to Leh layout approved by the owner and used for Manali to Chandertaal and Kullu Valley day rides (day rides have no ride counters; rides.v1.css, daypick.v1.js, dates.v6.js). Expedition pattern plus the road display; ride.v1.css and ride.v1.js. Kilometres driven (Atal Tunnel, the drive up Khardung La) are not counted as ridden.
 
-**Jeep pages:** Leh and Ladakh is the sample (waiting for the owner's approval): the cycling layout with the jeep dashboard and road book; jeep.v2.css.
+**Jeep pages:** Leh and Ladakh layout approved by the owner; also used for Trans Himalayan and Spiti Valley Jeep Safari: the cycling layout with the jeep dashboard and road book; jeep.v3.css.
