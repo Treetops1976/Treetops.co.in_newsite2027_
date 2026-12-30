@@ -92,3 +92,12 @@ html.sc-printing body>#sc-sheet{display:block!important;font-size:11pt;color:#00
 .sc-ib dl>div,.sc-ib li{display:grid;grid-template-columns:40px 1fr;column-gap:16px;align-items:center}
 .sc-ib svg{width:40px;height:40px;grid-row:span 2;align-self:center}
 .sc-ib li svg{grid-row:auto}
+/* one rhythm: the same space round every section, and one gap from a heading to what it heads */
+#main{--sc-sec:56px;--sc-gap:32px}
+#main>.section{padding-block:var(--sc-sec)}
+/* neighbours on the same background share one space, not two */
+#main>#photos+#design,#main>#design+.told{padding-top:0}
+#main :is(.sc-facts,.sc-qual,.sc-chal,.sc-table,.sc-bar,.sc-cas,.sc-ib,.sc-reel,.sc-collage,#camp-cas){margin-top:var(--sc-gap)}
+#main>.cn .yd-top{margin-bottom:var(--sc-gap)}
+#cas .label+.title{margin-top:12px}
+@media (width>=900px){#main{--sc-sec:96px;--sc-gap:48px}}
