@@ -107,5 +107,5 @@ Load `space.v1.css`: an even, modest gap between parts (owner: large gaps looked
 
 ## Expedition pages (sample: Friendship Peak, awaiting the owner's approval)
 - Keep the 3D route map. Page order: hero, key facts, quick menu, quick itinerary, intro and climb details, before you book, gear (we provide / you bring), the map with a day picker, photo gallery (owner: every expedition page has one), choose your date, more climbing.
-- `exped.v2.css` and `exped.v1.js`. No sticky bar at the foot.
+- `exped.v3.css` and `exped.v1.js`. No sticky bar at the foot.
 - Do the other peaks only after the sample is approved. Do not change trek or other pages while doing so.

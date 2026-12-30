@@ -17,7 +17,8 @@
 .ex-kit li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--rule);font-size:.9375rem}
 .ex-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .ex-meta span{border:1px solid #fff4;padding:5px 9px}
-.ex-rail{position:sticky;top:calc(100svh - 58px);height:0;z-index:5}
+.ex-rail{position:sticky;top:calc(100svh - 58px);height:58px;z-index:5}
+.ex-rail+.route3d-pin{margin-top:-58px}
 .ex-rail>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:58px;background:#151716;border-top:1px solid #fff2}
 .ex-rail button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;color:#fff9;border-top:3px solid transparent;font:400 .8125rem var(--mono);transition:color .25s,background .25s}
 .ex-rail button span{display:none}
