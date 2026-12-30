@@ -101,6 +101,6 @@ Load `space.v1.css`: an even, modest gap between parts (owner: large gaps looked
 - Trek photos on the newer pages are placeholders until the owner sends each trek's own.
 
 ## Long treks and treks not starting at Naggar (Pin Parvati Pass)
-- Add `long.v1.css` when the climb has 8 or more days.
+- Add `long.v2.css` when the climb has 8 or more days.
 - `dates.v5.js`: `data-from` names the reporting place, `data-until="09-15"` ends the season mid-month.
 - Do not show base camp photos or base camp wording on a trek that does not use base camp.

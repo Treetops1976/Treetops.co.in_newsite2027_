@@ -1,6 +1,0 @@
-/* long treks (8 or more days up): room for the day buttons and the height labels */
-@media (width<900px){.jr-bar button span{white-space:normal;line-height:1.5;word-spacing:100vw}}
-@media (900px<=width<1500px){
-.qd-line{height:156px;margin-top:22px}
-.qd-ht{translate:-50% -46px;white-space:normal;width:max-content;max-width:104px;text-align:center;font-size:.8125rem;line-height:1.25}
-}
