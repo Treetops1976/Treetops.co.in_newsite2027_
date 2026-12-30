@@ -8,7 +8,7 @@ Every further trek page is copied from it. Do not redesign, add or remove things
 - One option: `site/treks/rani-sui-lake/index.html`
 
 ## Page order
-1. Hero: photo, breadcrumb, title, one-line description. Two or more options only: the "choose" link under it.
+1. Hero: photo, breadcrumb (Home - Treks - the trek's own name, never the region; same rule on every page of the site), title, one-line description. Two or more options only: the "choose" link under it.
 2. Three-point strip: "Your group, no strangers added", "With our experienced team", "How we keep you safe".
 3. "Quick menu" side tab (`button.sidetab` + `dialog.sidenav`): Choose days (options only), Quick itinerary, Included, What to bring, Day by day, Photos.
 4. Two or more options only: `section.pk#options`, "How many days do you have?" (`pick.v2.css`): one plain button per option
