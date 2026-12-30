@@ -101,9 +101,25 @@
   stage.addEventListener('pointerup', e => {
     if (x0 === null || e.pointerId !== id) return;
     x0 = null;
-    if (Math.abs(dx) > 50) turn(dx < 0 ? 1 : -1); else move(0, 160);
+    if (Math.abs(dx) > 50) turn(dx < 0 ? 1 : -1);
+    else { move(0, 160); if (Math.abs(dx) < 8 && touch.matches) full(!box.classList.contains('full')); } // a tap
   });
   stage.addEventListener('pointercancel', () => { x0 = null; move(0, 160); });
   img.draggable = false;
+  // full screen: the photo alone. Where the browser can (not iPhone), its own bars go too.
+  const toggle = Object.assign(document.createElement('button'), { type: 'button', className: 'gal-full', textContent: 'Full screen' });
+  box.querySelector('[data-close]').before(toggle);
+  const full = on => {
+    box.classList.toggle('full', on);
+    toggle.textContent = on ? 'Exit full screen' : 'Full screen';
+    const root = document.documentElement;
+    if (on) (root.requestFullscreen || root.webkitRequestFullscreen)?.call(root)?.catch?.(() => {});
+    else if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document)?.catch?.(() => {});
+  };
+  toggle.addEventListener('click', () => full(!box.classList.contains('full')));
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(n => document.addEventListener(n, () => {
+    if (!(document.fullscreenElement || document.webkitFullscreenElement) && box.classList.contains('full')) full(false);
+  }));
+  box.addEventListener('close', () => full(false));
   window.visualViewport?.addEventListener('resize', () => box.classList.toggle('zoomed', zoomed()));
 })();
