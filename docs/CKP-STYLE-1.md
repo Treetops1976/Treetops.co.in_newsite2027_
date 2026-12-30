@@ -18,7 +18,7 @@ Every further trek page is copied from it. Do not redesign, add or remove things
 5. Intro text and trek photo beside "Trek details": grade gauge, season gauge, Days / Highest point / Longest day
    (plus Climbing skill where known), then `#included`, `#excluded`, `#bring` accordions (`details.acc.tsec`).
 6. `div.tsec#days`: "Day by day" (below). Options only: the 6/5 style switch beside the heading, one section per option.
-7. `section.gal#photos` and its `dialog.gal-box`.
+7. `section.gal#photos` and its `dialog.gal-box`. Chanderkhani Pass shows trail photos only (owner removed the base camp ones).
 8. `section.yd#dates` "Choose your date" (`dates.v2.css`, `dates.v2.js`; "Dates and price" in the Quick menu): no fixed
    departures, the visitor picks an arrival date and group size, sees each day on their calendar, and enquires. Name is required.
    Buttons: "Enquire on WhatsApp", "Enquire by email", "Call us". No "you see the message before you send it" line. Never show a price. Set `data-trek`, `data-season`, `data-snow` + note (published facts only);
