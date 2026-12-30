@@ -17,7 +17,11 @@ Every further trek page is copied from it. Do not redesign, add or remove things
    (plus Climbing skill where known), then `#included`, `#excluded`, `#bring` accordions (`details.acc.tsec`).
 6. `div.tsec#days`: "Day by day" (below). Options only: the 6/5 style switch beside the heading, one section per option.
 7. `section.gal#photos` and its `dialog.gal-box`.
-8. "More treks" cards.
+8. `section.yd#dates` "Choose your date" (`dates.v1.css`, `dates.v1.js`; "Dates and price" in the Quick menu): no fixed
+   departures, the visitor picks an arrival date and group size, sees each day on their calendar, and asks for the price by
+   WhatsApp or email. Never show a price. Set `data-trek`, `data-season`, `data-snow` + note (published facts only);
+   one-option pages use `data-days` and no length switch.
+9. "More treks" cards.
 
 ## Removed by the owner: never bring back
 - Sticky bottom bar (`div.enq`: duration, facts, "Ask about this").
