@@ -113,3 +113,5 @@ Load `space.v1.css`: an even, modest gap between parts (owner: large gaps looked
 **Expedition pages (approved):** Friendship Peak is the pattern. Kanamo, Manirang, Deo Tibba, Yunam, UT Kangri, Shinkun East and Leo Purgyil follow it from the owner's itineraries. Jagatsukh followed. Only Hanuman Tibba still waits for theirs.
 
 **Cycling pages:** Manali to Leh layout approved by the owner and used for Manali to Chandertaal and Kullu Valley day rides (day rides have no ride counters; rides.v1.css, daypick.v1.js, dates.v6.js). Expedition pattern plus the road display; ride.v1.css and ride.v1.js. Kilometres driven (Atal Tunnel, the drive up Khardung La) are not counted as ridden.
+
+**Jeep pages:** Leh and Ladakh is the sample (waiting for the owner's approval): the cycling layout with the jeep dashboard and road book; jeep.v1.css.
