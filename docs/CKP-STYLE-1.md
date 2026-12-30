@@ -23,7 +23,8 @@ Every further trek page is copied from it. Do not redesign, add or remove things
    departures, the visitor picks an arrival date and group size, sees each day on their calendar, and enquires. Name is required.
    Buttons: "Enquire on WhatsApp", "Enquire by email", "Call us". No "you see the message before you send it" line. Never show a price. Set `data-trek`, `data-season`, `data-snow` + note (published facts only);
    one-option pages use `data-days` and no length switch.
-9. "More treks" cards.
+9. "More treks" cards, then a small "Find another trek →" link to `/treks/#list`, where the filter is.
+   No filter on trek pages themselves (owner agreed).
 
 ## Removed by the owner: never bring back
 - Sticky bottom bar (`div.enq`: duration, facts, "Ask about this").
