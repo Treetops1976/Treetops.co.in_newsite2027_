@@ -1,6 +1,0 @@
-/* "Classroom to Nature": the way in for schools, colleges and universities */
-.nav-top.nav-campus{height:auto;align-self:center;margin-inline:8px;padding:6px 12px;border:1px solid var(--orange);white-space:nowrap}
-.nav-top.nav-campus[aria-current]{box-shadow:none;background:var(--orange);color:var(--ink)}
-.sheet li a.nav-campus{box-shadow:inset 3px 0 var(--orange)}
-@media (width>=900px) and (width<1040px){.head-nav .nav-top{padding-inline:10px}.nav-top.nav-campus{margin-inline:4px}}
-.head-nav li:has(>.nav-campus){display:flex;align-items:center}
