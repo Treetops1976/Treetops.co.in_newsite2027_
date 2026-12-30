@@ -1,4 +1,23 @@
-# CKP Style 1: the trek page template
+# CKP track page (CKP Style 1): the base design for the whole site
+
+Owner, 30 Dec 2026: the Chanderkhani Pass page is the **master page** for layout, banner style, colour effects
+and everything else. Call it the "Chandrakhani Pass track page" or "CKP track page" (the same page as "CKP Style 1").
+**Base every page you design on it**, not only trek pages, so the site looks alike, attractive, elegant and easy to use.
+Page: `site/treks/chanderkhani-pass/index.html`.
+
+## Look (all pages)
+- Ink #131313, paper #F6F5F1, orange #E8932F only as a small signal. No purple or bright blue. Square corners.
+- Host Grotesk regular, DM Mono capitals for labels. No bold. Soft movement; honour reduced motion.
+- Banner: full-width photo under the site's soft dark shade, torn-ridge lower edge, breadcrumb, large white title,
+  one-line description on the left. Photo treatment: black and white with one subject picked out in colour
+  (on CKP, the yellow tents). The owner supplies such pictures: do not recolour photos unasked.
+- Photos further down the page (beside the intro, gallery) stay in full colour.
+- Even, modest gaps (`space.v1.css`); wide laptop and narrow phone layouts both checked (breakpoint 900px).
+- Footer: five logos (Himachal Tourism, ATOAI, ATOA Manali, IMF, ATOA Himachal Pradesh), `recog.v1.css`.
+- Other kinds of page take this look and the same plain, short way of presenting; trek-only parts
+  (day by day, chooser) go only where they make sense.
+
+# The trek page template
 
 The owner's name for the trek page design approved on 29 Dec 2026 ("CKP style 1", also written "TKP style 1").
 Every further trek page is copied from it. Do not redesign, add or remove things unless the owner asks.
@@ -15,7 +34,7 @@ Every further trek page is copied from it. Do not redesign, add or remove things
    (days, nights, how it starts, camps) and one elevation line per option, one way up: "back the same way". No bar charts.
    Then `section.qi#quick` "Quick itinerary" (`quick.v3.css`, `quick.v1.js`; in the Quick menu): one line a day with plan, walking hours,
    height and where the night is spent; tapping a line plays that day on the map. The top day carries a small "Highest point" label (no underline). Every trek page has it (owner).
-5. Intro text and trek photo beside "Trek details": grade gauge, season gauge, Days / Highest point / Longest day
+5. Intro text and trek photo (full colour; CKP: trekkers among rhododendrons) beside "Trek details": grade gauge, season gauge, Days / Highest point / Longest day
    (plus Climbing skill where known), then `#included`, `#excluded`, `#bring` accordions (`details.acc.tsec`).
 6. `div.tsec#days`: "Day by day" (below). Options only: the 6/5 style switch beside the heading, one section per option.
 7. `section.gal#photos` and its `dialog.gal-box`. Chanderkhani Pass shows trail photos only (owner removed the base camp ones).
