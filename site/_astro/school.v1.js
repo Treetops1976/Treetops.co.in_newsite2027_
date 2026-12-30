@@ -34,4 +34,25 @@
     addEventListener('afterprint', () => document.documentElement.classList.remove('sc-printing'), { once: true });
     sheet.querySelector('img').decode().catch(() => {}).then(() => print());
   }));
+  const video = document.querySelector('.sc-reel video');
+  const films = [...document.querySelectorAll('.sc-reel [data-src]')];
+  films.forEach(b => b.addEventListener('click', () => {
+    films.forEach(f => f === b ? f.setAttribute('aria-current', 'true') : f.removeAttribute('aria-current'));
+    video.poster = b.dataset.poster; video.src = b.dataset.src; video.play().catch(() => {});
+  }));
+  const shots = [...document.querySelectorAll('[data-shot]')];
+  if (shots.length && window.HTMLDialogElement) {
+    const view = document.createElement('dialog');
+    view.className = 'sc-view'; view.setAttribute('aria-label', 'Photo');
+    view.innerHTML = '<img alt=""><div><button type="button" data-go="-1" aria-label="Previous photo">&larr;</button><button type="button" data-go="0">Close</button><button type="button" data-go="1" aria-label="Next photo">&rarr;</button></div>';
+    document.body.append(view);
+    const big = view.querySelector('img');
+    let at = 0, x0 = null;
+    const go = i => { at = (i + shots.length) % shots.length; big.src = shots[at].dataset.shot; big.alt = shots[at].querySelector('img').alt; };
+    shots.forEach((b, i) => b.addEventListener('click', () => { go(i); view.showModal(); }));
+    view.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => +b.dataset.go ? go(at + +b.dataset.go) : view.close()));
+    view.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(at - 1); if (e.key === 'ArrowRight') go(at + 1); });
+    view.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    view.addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 50) go(at + (e.clientX < x0 ? 1 : -1)); x0 = null; });
+  }
 })();
