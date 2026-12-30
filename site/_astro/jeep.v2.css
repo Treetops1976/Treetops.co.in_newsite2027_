@@ -1,0 +1,4 @@
+/* Jeep page: the road book sits above the day picker */
+@media (width>=900px){.route3d.has-dash .dash-jeep .dash-strip{margin-bottom:62px}}
+.qd-line:has(+ol[style="--n:8"]){height:156px;margin-top:22px}
+.qd-line:has(+ol[style="--n:8"]) .qd-ht{translate:-50% -48px;white-space:normal;width:max-content;max-width:88px;text-align:center;font-size:.8125rem;line-height:1.25}
