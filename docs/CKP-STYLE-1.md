@@ -10,9 +10,11 @@ Every further trek page is copied from it. Do not redesign, add or remove things
 ## Page order
 1. Hero: photo, breadcrumb, title, one-line description. Two or more options only: the "choose" link under it.
 2. Three-point strip: "Your group, no strangers added", "With our experienced team", "How we keep you safe".
-3. "Quick menu" side tab (`button.sidetab` + `dialog.sidenav`): Choose days (options only), Included, What to bring, Day by day, Photos.
+3. "Quick menu" side tab (`button.sidetab` + `dialog.sidenav`): Choose days (options only), Quick itinerary, Included, What to bring, Day by day, Photos.
 4. Two or more options only: `section.pk#options`, "How many days do you have?" (`pick.v2.css`): one plain button per option
    (days, nights, how it starts, camps) and one elevation line per option, one way up: "back the same way". No bar charts.
+   Then `section.qi#quick` "Quick itinerary" (`quick.v1.css`, `quick.v1.js`; in the Quick menu): one line a day with plan, walking hours,
+   height and where the night is spent; tapping a line plays that day on the map. Every trek page has it (owner).
 5. Intro text and trek photo beside "Trek details": grade gauge, season gauge, Days / Highest point / Longest day
    (plus Climbing skill where known), then `#included`, `#excluded`, `#bring` accordions (`details.acc.tsec`).
 6. `div.tsec#days`: "Day by day" (below). Options only: the 6/5 style switch beside the heading, one section per option.
