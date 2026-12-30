@@ -125,7 +125,7 @@
     const track = document.createElement('div'); track.className = 'jr-track'; box.before(track); track.append(box);
     const metres = stops.map(s => s[1] && Number(s[1].replace(/\D/g, '')));
     // a stop with no stated height sits halfway between its neighbours
-    const rise = metres.map((m, k) => m || ((metres[k - 1] ?? metres[0]) + (metres[k + 1] ?? metres[0])) / 2);
+    const rise = metres.map((m, k) => m || (k === metres.length - 1 ? metres[0] + 350 : ((metres[k - 1] ?? metres[0]) + (metres[k + 1] ?? metres[0])) / 2));
     const n = stops.length, pos = JSON.parse(sec.dataset.pos ?? 'null') ?? stops.map((s, k) => [-1.15 + 2.2 * k / (n - 1), [-.5, -.05, -.28, .22][k] ?? 0]);
     // every stretch any day uses, so routes may loop back to an earlier stop
     const pairs = [...new Set(days.flatMap(d => { const g = d.dataset.go.split(',').map(Number); return g.slice(1).map((v, k) => key(g[k], v)); }))].map(p => p.split('-').map(Number));

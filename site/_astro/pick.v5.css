@@ -11,3 +11,6 @@
 .pk-opt small{font:400 .75rem var(--mono);text-transform:uppercase;color:var(--ink-soft)}
 @media (width>=700px){.pk-opt{grid-template-columns:auto 1fr;column-gap:22px;align-items:center;padding:14px 18px}.pk-opt b{grid-row:span 2;margin:0}}
 @media (width<420px){.enq .opt-switch{flex-wrap:nowrap}.enq .opt-switch button{padding:0 7px;white-space:nowrap}}
+/* three routes: one under the other on phones, name above details on wide screens */
+@media (width<700px){.pk-opts:has(>:nth-child(3)){grid-template-columns:1fr}}
+@media (width>=700px){.pk-opts:has(>:nth-child(3)) .pk-opt{grid-template-columns:1fr;align-content:start}.pk-opts:has(>:nth-child(3)) b{grid-row:auto;margin-bottom:4px}}
