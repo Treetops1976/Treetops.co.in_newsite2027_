@@ -1,0 +1,7 @@
+/* Home: the sideways "ways to go" panels, with the colour let through. */
+.run-vivid .run-panel .ph img{filter:saturate(1.3) contrast(1.06)}
+.run-vivid .run-panel .shade:after{background:linear-gradient(#13131300 42%,#13131366 66%,#131313c7)}
+.run-vivid .run-body{text-shadow:0 1px 14px #000c}
+/* the two road pictures have flat grey skies: lend them some blue */
+.run-vivid .run-pair .ph:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#2f78c4 0,#6aa6dccc 22%,#9cc6e800 46%);mix-blend-mode:color}
+.run-vivid .run-pair .ph img{filter:saturate(1.45) contrast(1.1) brightness(1.04)}
