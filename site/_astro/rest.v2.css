@@ -16,3 +16,9 @@
 .film.film-calm .film-facts{margin:0;padding-top:24px;background:#131313}
 .film.film-calm .foot{background:#131313}
 @media (width<900px){.film.film-calm .film-back{height:auto;aspect-ratio:4/5}.film.film-calm .film-back .ph img{object-position:56% 50%}}
+/* logo, address and recognition sit on the site's paper */
+.film.film-calm .foot-place{margin:56px calc(var(--margin) * -1) 0;padding:44px var(--margin);border:0;background:var(--paper);color:var(--ink);align-items:center}
+.film.film-calm .foot-place :is(.foot-home address,.recog p){color:var(--ink)}
+.film.film-calm .foot-place .recog li{background:#fff;box-shadow:0 0 0 1px #1313131a}
+.film.film-calm .foot-end{margin-top:0;border-top:0}
+.film.film-calm .foot-place .recog img{mix-blend-mode:multiply}
