@@ -17,11 +17,10 @@ button.btn{font:inherit;cursor:pointer}
 .sc-table th,.sc-table td{border-bottom:1px solid var(--rule);padding:12px 4px;font-weight:400;line-height:1.3;text-align:center}
 .sc-table tbody th{text-align:left}
 .sc-table thead th{border-bottom:1px solid var(--ink);vertical-align:bottom;padding:0}.sc-table thead th:first-child{padding-bottom:12px}
-.sc-table thead a{display:flex;flex-direction:column;align-items:center;padding:12px 0;min-height:44px;text-decoration:none;color:inherit;border:1px solid transparent;border-bottom:0}
-.sc-table thead b{font-weight:400;font-size:1.75rem;line-height:1}.sc-table thead a span{font:400 .625rem/1.6 var(--mono);text-transform:uppercase}
-.sc-table thead a[aria-current]{background:var(--ink);color:#fff}
-.sc-table td i{display:inline-block;width:10px;height:10px;background:var(--ink)}
-.sc-table td.on{background:var(--stone)}.sc-table td.on i{background:var(--orange)}
+.sc-table thead th>div{display:flex;flex-direction:column;align-items:center;padding:12px 0}
+.sc-table thead b{font-weight:400;font-size:1.75rem;line-height:1}.sc-table thead th span{font:400 .625rem/1.6 var(--mono);text-transform:uppercase}
+.sc-table td i{display:inline-block;position:relative;width:20px;height:20px;border:1px solid var(--ink);vertical-align:middle}
+.sc-table td i::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:11px;border:solid #1f7a3d;border-width:0 2.5px 2.5px 0;rotate:45deg}
 .sc-plan{margin-top:56px;scroll-margin-top:calc(var(--head) + var(--nav) + 16px)}
 .sc-plan header>*{margin:0 0 10px}
 .sc-days{list-style:none;margin:24px 0 0;padding:0}
