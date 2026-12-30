@@ -8,10 +8,14 @@
     const show = id => {
       const n = plans.findIndex(p => p.id === id);
       plans.forEach((p, i) => { p.hidden = i !== n; });
-      links.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      links.forEach(a => a.dataset.tab === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
       rows.forEach(r => [...r.querySelectorAll('td')].forEach((td, i) => td.classList.toggle('on', i === n)));
     };
-    links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); show(a.dataset.tab); }));
+    links.forEach(a => a.addEventListener('click', e => {
+      e.preventDefault(); show(a.dataset.tab);
+      // from the table, bring the bar and the chosen days into view
+      if (a.closest('.sc-table')) box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
     show(plans.some(p => '#' + p.id === location.hash) ? location.hash.slice(1) : 'camp-3');
   }
   const select = document.querySelector('.cn-form select[name=plan]');
