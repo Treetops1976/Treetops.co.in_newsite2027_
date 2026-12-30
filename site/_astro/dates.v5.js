@@ -29,7 +29,7 @@
     const lines = [];
     if (t !== null) {
       const d = new Date(t), [from, to] = sec.dataset.season.split('-').map(Number), m = d.getUTCMonth() + 1;
-      if (m < from || m > to || date.value.slice(5) > sec.dataset.until) lines.push(`This date is outside the usual season for this trek, ${months[from - 1]} to mid-${months[to - 1]}.`);
+      if (m < from || m > to || date.value.slice(5) > sec.dataset.until) lines.push(`This date is outside the usual season for this trek, ${months[from - 1]} to ${sec.dataset.until ? 'mid-' : ''}${months[to - 1]}.`);
       else if (date.value.slice(5) < sec.dataset.snow) lines.push(sec.dataset.snowNote);
     }
     note.textContent = lines.join(' ');
