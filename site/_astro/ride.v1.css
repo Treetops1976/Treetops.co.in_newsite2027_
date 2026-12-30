@@ -1,0 +1,6 @@
+/* Cycling page on the expedition pattern: the day picker sits under the ride display */
+.route3d.has-dash .dash-strip{margin-bottom:10px}
+.qd-line:has(+ol[style="--n:10"]){height:156px;margin-top:22px}
+.qd-line:has(+ol[style="--n:10"]) .qd-ht{translate:-50% -46px;white-space:normal;width:max-content;max-width:88px;text-align:center;font-size:.8125rem;line-height:1.25}
+.qd ol[style="--n:10"] a{padding-inline:6px}
+.qd ol[style="--n:10"] .qd-p{font-size:.8125rem}
