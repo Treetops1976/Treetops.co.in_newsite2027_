@@ -26,6 +26,9 @@ Every further trek page is copied from it. Do not redesign, add or remove things
 9. "More treks" cards, then a small "Find another trek →" link to `/treks/#list`, where the filter is.
    No filter on trek pages themselves (owner agreed).
 
+## Spacing
+Load `space.v1.css`: an even, modest gap between parts (owner: large gaps looked wrong).
+
 ## Removed by the owner: never bring back
 - Sticky bottom bar (`div.enq`: duration, facts, "Ask about this").
 - Row of four fact icons (`ul.facts`: days, height, season, grade).
