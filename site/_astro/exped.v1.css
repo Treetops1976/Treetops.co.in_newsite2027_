@@ -1,0 +1,38 @@
+/* Expedition page: key facts, before you book, gear, and a day picker over the 3D map */
+.ex-facts{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding:18px var(--margin);border-bottom:1px solid var(--rule)}
+.ex-facts dl{display:grid;grid-template-columns:repeat(2,auto);gap:14px 36px;margin:0}
+.ex-facts dt{font:400 .6875rem/1.6 var(--mono);text-transform:uppercase;color:var(--ink-soft)}
+.ex-facts dd{margin:0;font-size:1.375rem;line-height:1.25}
+.ex-facts .btn{justify-content:center}
+.ex-facts>.btn{flex:1 1 100%}
+#main section.qi{padding-top:clamp(20px,2.4vw,32px)}
+.ex-before,.ex-kit{padding-block:clamp(40px,6vw,88px) 0}
+.ex-before h2,.ex-kit h2{margin-bottom:28px}
+.ex-before ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.ex-before li{background:#ebe6da;border-top:3px solid var(--orange);padding:18px}
+.ex-before h3,.ex-kit h3{font-weight:400;font-size:1.25rem;margin:0 0 8px}
+.ex-before p,.ex-kit p{margin:0}
+.ex-kit{padding-bottom:clamp(40px,6vw,88px)}
+.ex-kit>div{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.ex-kit>div>div{border-top:1px solid var(--ink);padding-top:16px}
+.ex-kit ul{list-style:none;margin:16px 0 0;padding:0;columns:2 140px;column-gap:24px}
+.ex-kit li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--rule);font-size:.9375rem}
+.ex-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ex-meta span{border:1px solid #fff4;padding:5px 9px}
+.ex-rail{position:sticky;top:calc(100svh - 58px);height:0;z-index:5}
+.ex-rail>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:58px;background:#151716;border-top:1px solid #fff2}
+.ex-rail button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;color:#fff9;border-top:3px solid transparent;font:400 .8125rem var(--mono);transition:color .25s,background .25s}
+.ex-rail button span{display:none}
+.ex-rail button:hover{color:#fff;background:#fff1}
+.ex-rail button[aria-current=step]{color:#fff;border-color:var(--orange);background:#ffffff14}
+.ex-rail button:focus-visible{outline:2px solid var(--orange);outline-offset:-3px}
+.route3d .route3d-step:not(.first){padding-bottom:82px}
+.route3d .route3d-card:has(.ex-meta){padding:20px}
+.route3d-note{bottom:70px}
+@media (width>=900px){
+.ex-facts dl{grid-template-columns:repeat(5,auto);gap:0 56px}
+.ex-facts>.btn{flex:0 0 auto}
+.ex-rail button{text-align:left;padding:0 10px}
+.ex-rail button b{display:block;font-weight:400}
+.ex-rail button span{display:block;font:400 .8125rem/1.3 var(--sans,inherit);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
