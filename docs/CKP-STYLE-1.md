@@ -110,4 +110,4 @@ Load `space.v1.css`: an even, modest gap between parts (owner: large gaps looked
 - `exped.v4.css` and `exped.v2.js`. No sticky bar at the foot.
 - Do the other peaks only after the sample is approved. Do not change trek or other pages while doing so.
 
-**Expedition pages (approved):** Friendship Peak is the pattern. Kanamo, Manirang, Deo Tibba, Yunam, UT Kangri, Shinkun East and Leo Purgyil follow it from the owner's itineraries. Hanuman Tibba and Jagatsukh still wait for theirs.
+**Expedition pages (approved):** Friendship Peak is the pattern. Kanamo, Manirang, Deo Tibba, Yunam, UT Kangri, Shinkun East and Leo Purgyil follow it from the owner's itineraries. Jagatsukh followed. Only Hanuman Tibba still waits for theirs.
