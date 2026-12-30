@@ -1,6 +1,7 @@
 /* The drop-down menu is for finding your way: words and line icons, no pictures.
    Both panels share one width and one height, and fade into the page below. */
 .sheet ul li.sheet-label{list-style:none;min-height:0;padding:20px 16px 8px;color:var(--night-soft)}
+.sheet li .sheet-two{display:grid;gap:5px}.sheet li .sheet-two small{margin:0}
 @media (width>=900px){
 .mega.mega-nav{display:block;background:linear-gradient(#131313f2 0,#131313ed 55%,#131313c2 100%)}
 .mega.mega-nav:after{content:"";position:absolute;left:0;right:0;top:100%;height:56px;pointer-events:none;background:linear-gradient(#131313c2,#1313136e 35%,#1313132b 68%,#13131300)}
