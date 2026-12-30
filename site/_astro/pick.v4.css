@@ -6,7 +6,7 @@
 .pk-opt:hover{border-color:var(--ink)}
 .pk-opt:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .pk-opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.pk-opt b{font-weight:400;font-size:1.5rem;line-height:1.2;white-space:nowrap;margin-bottom:4px}
+.pk-opt b{font-weight:400;font-size:1.5rem;line-height:1.2;margin-bottom:4px}
 .pk-opt span{font-size:.9375rem;line-height:1.4}
 .pk-opt small{font:400 .75rem var(--mono);text-transform:uppercase;color:var(--ink-soft)}
 @media (width>=700px){.pk-opt{grid-template-columns:auto 1fr;column-gap:22px;align-items:center;padding:14px 18px}.pk-opt b{grid-row:span 2;margin:0}}

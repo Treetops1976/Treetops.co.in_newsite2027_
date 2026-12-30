@@ -30,7 +30,7 @@ Every further trek page is copied from it. Do not redesign, add or remove things
 1. Hero: photo (Chanderkhani Pass: the owner chose their snow camp photo, black and white with the yellow tents in colour), breadcrumb (Home - Treks - the trek's own name, never the region; same rule on every page of the site), title, one-line description. Two or more options only: the "choose" link under it.
 2. Three-point strip: "Your group, no strangers added", "With our experienced team", "How we keep you safe".
 3. "Quick menu" side tab (`button.sidetab` + `dialog.sidenav`): Choose days (options only), Quick itinerary, Included, What to bring, Day by day, Photos.
-4. Two or more options only: `section.pk#options`, "How many days do you have?" (`pick.v3.css`): one plain button per option
+4. Two or more options only: `section.pk#options`, "How many days do you have?" (`pick.v4.css`): one plain button per option
    (days, how it starts, nights), side by side. **No graph or bar charts here** (owner, 30 Dec 2026: the climb is drawn once).
    Then `section.qi#quick` "Quick itinerary" (`quick.v7.css`, `quick.v1.js`; in the Quick menu), the owner's "option D":
    a sand-coloured panel (#ebe6da; owner dislikes the black there), one line from Naggar up to the top, **never back down and never Naggar at both ends** (owner, twice), one point per place,
@@ -93,3 +93,9 @@ Load `space.v1.css`: an even, modest gap between parts (owner: large gaps looked
 - Plain-words explanations, results shown on the page. Small requests: change only what was asked.
 - "Revert" means restore that exact earlier version, with nothing else added or taken away.
 - No test-site uploads or offers of them.
+
+## Loops, crossings and two routes (30 Dec 2026)
+- Newer trek pages use `journey.v10.js`: `data-go` may join any two stops (loops), `data-drive="0-1,0-4"` lists road stretches.
+- Quick itinerary: the line stops at the highest point; later days sit in the row below.
+- Two routes of one trek (Dhana Kunnu Pass): buttons `data-pick="north|ridge"`, headed "Which route would you like?", `dates.v3.js`.
+- Trek photos on the newer pages are placeholders until the owner sends each trek's own.
