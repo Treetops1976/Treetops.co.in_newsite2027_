@@ -22,6 +22,10 @@
     let n = 0;
     steps.forEach((s, k) => { if (s.getBoundingClientRect().top < innerHeight * .5) n = k; });
     buttons.forEach((b, k) => b.setAttribute('aria-current', k === n - 1 ? 'step' : 'false'));
+    // keep the current day in view when there are more days than fit
+    const now = buttons[n - 1], strip = rail.firstElementChild;
+    if (now && (now.offsetLeft < strip.scrollLeft || now.offsetLeft + now.offsetWidth > strip.scrollLeft + strip.clientWidth))
+      strip.scrollLeft = now.offsetLeft - strip.clientWidth / 3;
   };
   addEventListener('scroll', mark, { passive: true });
   mark();
