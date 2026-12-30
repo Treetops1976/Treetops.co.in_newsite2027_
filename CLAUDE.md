@@ -28,3 +28,4 @@
 - Day by day: the owner chose this version over later redesigns (real-ground terrain, solid shaded mountain). Do not restyle, add or remove things there unless asked.
 - Day by day: a steep stretch must look steep. `data-pos` sets where stops sit ([across, depth]); the owner says Ghan Kraree (Dhankradi) to Chaklani is a steep climb.
 - `treks/chanderkhani-pass/` is the master trek page (owner). Other treks copy its layout; `treks/rani-sui-lake/` is the single-option example: no chooser, no 6/5 switch, no bottom bar. `data-return="drive"` when the itinerary says vehicles bring the group back.
+- Main menu: "Classroom to Nature" (owner's name) opens `/camps/` for schools, colleges and universities; first in the phone menu, orange outline on laptops (`_astro/nav.v1.css`). Every page with the header carries it, new ones too.
