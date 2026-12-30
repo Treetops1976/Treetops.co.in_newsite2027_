@@ -1,0 +1,3 @@
+/* A stand-in with the same letter widths as Host Grotesk, so nothing shifts when the real font arrives. */
+@font-face{font-family:"Host Grotesk stand-in";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Helvetica"),local("Roboto");size-adjust:102.5%}
+:root{--sans:"Host Grotesk","Host Grotesk stand-in",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
