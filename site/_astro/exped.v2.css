@@ -6,13 +6,11 @@
 .ex-facts .btn{justify-content:center}
 .ex-facts>.btn{flex:1 1 100%}
 #main section.qi{padding-top:clamp(20px,2.4vw,32px)}
-.ex-before,.ex-kit{padding-block:clamp(40px,6vw,88px) 0}
 .ex-before h2,.ex-kit h2{margin-bottom:28px}
 .ex-before ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .ex-before li{background:#ebe6da;border-top:3px solid var(--orange);padding:18px}
 .ex-before h3,.ex-kit h3{font-weight:400;font-size:1.25rem;margin:0 0 8px}
 .ex-before p,.ex-kit p{margin:0}
-.ex-kit{padding-bottom:clamp(40px,6vw,88px)}
 .ex-kit>div{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .ex-kit>div>div{border-top:1px solid var(--ink);padding-top:16px}
 .ex-kit ul{list-style:none;margin:16px 0 0;padding:0;columns:2 140px;column-gap:24px}
@@ -36,3 +34,7 @@
 .ex-rail button b{display:block;font-weight:400}
 .ex-rail button span{display:block;font:400 .8125rem/1.3 var(--sans,inherit);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+/* one modest, even gap between every part of the page */
+#main section.section,#main section.ex-before,#main section.ex-kit,#main section.gal{padding-block:clamp(24px,2.8vw,36px)}
+#main section.route3d+section{padding-top:clamp(40px,4vw,56px)}
+#main>section.section:last-child{padding-bottom:clamp(40px,4vw,64px)}
