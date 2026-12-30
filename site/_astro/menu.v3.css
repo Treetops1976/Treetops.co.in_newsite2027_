@@ -1,0 +1,29 @@
+/* The drop-down menu is for finding your way: words and line icons, no pictures.
+   Both panels share one width and one height, and fade into the page below. */
+.sheet ul li.sheet-label{list-style:none;min-height:0;padding:20px 16px 8px;color:var(--night-soft)}
+@media (width>=900px){
+.mega.mega-nav{display:block;background:linear-gradient(#131313f2 0,#131313ed 55%,#131313c2 100%)}
+.mega.mega-nav:after{content:"";position:absolute;left:0;right:0;top:100%;height:56px;pointer-events:none;background:linear-gradient(#131313c2,#1313136e 35%,#1313132b 68%,#13131300)}
+.mega.mega-nav.show{clip-path:inset(0 0 -56px)}
+.dim{background:linear-gradient(#13131352,#1313130f)}
+.mega-in{box-sizing:border-box;max-width:1088px;min-height:228px;margin:0 auto;padding:16px var(--margin) 8px}
+.mega-intro{margin:0 0 14px;font-size:.875rem;color:var(--night-soft)}.mega-intro b{font-weight:400;color:#fff}
+.mega-ways{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.mega-ways li{border-left:1px solid var(--night-rule)}
+.mega-ways a{display:flex;flex-direction:column;gap:2px;height:100%;padding:2px 14px 6px;text-decoration:none;color:#fff;border-bottom:2px solid transparent;transition:border-color var(--quick)}
+.mega-ways a:hover,.mega-ways a:focus-visible{border-color:var(--orange)}
+.mega-ways .icon{display:block;width:36px;height:36px;margin-bottom:8px}.mega-ways .icon svg{width:100%;height:100%}
+.mega-ways b{font-weight:400;font-size:1.0625rem;line-height:1.2}.mega-ways span:not(.icon){font-size:.8125rem}
+.mega-ways small{font:400 .625rem/1.4 var(--mono);text-transform:uppercase;color:var(--night-soft)}
+.mega-cols{display:grid;grid-template-columns:repeat(4,1fr);align-content:start}
+.mega-cols>div{border-left:1px solid var(--night-rule);padding:0 14px}
+.mega-cols .label{margin:0 0 4px;padding-bottom:7px;font-size:.6875rem;border-bottom:1px solid var(--night-rule);color:var(--night-soft);white-space:nowrap}
+.mega-cols ul{list-style:none;margin:0;padding:0}
+.mega-cols a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:32px;padding:2px 0;color:#fff;text-decoration:none;font-size:.8125rem;line-height:1.25;transition:opacity var(--quick)}
+.mega-cols a span{background:linear-gradient(var(--orange),var(--orange)) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:background-size var(--quick)}
+.mega-cols a:hover span,.mega-cols a:focus-visible span{background-size:100% 1px}
+.mega-cols:hover a:not(:hover){opacity:.55}
+.mega-cols small{flex:none;font:400 .625rem/1.4 var(--mono);color:var(--night-soft)}
+}
+@media (900px<=width<1100px){.mega-cols>div{padding:0 10px}.mega-cols a{font-size:.78125rem}.mega-ways a{padding-inline:10px}}
+@media (prefers-reduced-motion:reduce){.mega-cols a,.mega-cols a span{transition:none}}
