@@ -23,7 +23,7 @@
   - Trek cards, menu and description show the range of days.
   - Two options with the same number of days would need the script extended first.
 - The owner's changes go to GitHub Pages only. Do not upload to the test site or offer to, unless asked.
-- Trek page side tab, called "Quick menu" (owner rejected a horizontal second menu: it hides items on phones), and photo gallery: `_astro/trek.v2.css` and `trek.v3.js`, used on `site/treks/chanderkhani-pass/`. Gallery photos must really be of that trek or of base camp, with honest captions.
+- Trek page side tab, called "Quick menu" (owner rejected a horizontal second menu: it hides items on phones), and photo gallery: `_astro/trek.v2.css` and `trek.v4.js`, used on `site/treks/chanderkhani-pass/`. Gallery photos must really be of that trek or of base camp, with honest captions.
 - CKP is out and back: one climb from Naggar to the pass, down the same way. Never draw it with Naggar at both ends. Check each other trek for this before charting it.
 - The CKP page has no sticky bottom bar (duration, facts, "Ask about this"): the owner removed it. Do not add it back there, even where a rule above mentions the bottom bar.
 - Day by day: the owner chose this version over later redesigns (real-ground terrain, solid shaded mountain). Do not restyle, add or remove things there unless asked.
