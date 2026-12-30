@@ -19,14 +19,7 @@
     const hour = data.properties.timeseries.filter(t => Date.parse(t.time) <= now).pop();
     if (!hour || now - Date.parse(hour.time) > 3 * 36e5 || !hour.data.next_1_hours) return;
     const temp = Math.round(hour.data.instant.details.air_temperature);
-    const link = document.createElement('a');
-    link.href = 'https://www.met.no/en';
-    link.target = '_blank';
-    link.rel = 'noopener';
-    link.style.cssText = 'color:inherit;text-decoration:none';
-    link.title = 'Forecast for this hour at base camp. Weather data: MET Norway';
-    link.textContent = `${temp}°C, ${words(hour.data.next_1_hours.summary.symbol_code)} · MET Norway`;
-    spot.append(' · ', link);
+    spot.append(` · ${temp}°C, ${words(hour.data.next_1_hours.summary.symbol_code)}`);
   };
   const KEY = 'un-weather';
   try {
