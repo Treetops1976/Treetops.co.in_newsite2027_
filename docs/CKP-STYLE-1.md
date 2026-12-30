@@ -30,10 +30,12 @@ Every further trek page is copied from it. Do not redesign, add or remove things
 1. Hero: photo (Chanderkhani Pass: the owner chose their snow camp photo, black and white with the yellow tents in colour), breadcrumb (Home - Treks - the trek's own name, never the region; same rule on every page of the site), title, one-line description. Two or more options only: the "choose" link under it.
 2. Three-point strip: "Your group, no strangers added", "With our experienced team", "How we keep you safe".
 3. "Quick menu" side tab (`button.sidetab` + `dialog.sidenav`): Choose days (options only), Quick itinerary, Included, What to bring, Day by day, Photos.
-4. Two or more options only: `section.pk#options`, "How many days do you have?" (`pick.v2.css`): one plain button per option
-   (days, nights, how it starts, camps) and one elevation line per option, one way up: "back the same way". No bar charts.
-   Then `section.qi#quick` "Quick itinerary" (`quick.v3.css`, `quick.v1.js`; in the Quick menu): one line a day with plan, walking hours,
-   height and where the night is spent; tapping a line plays that day on the map. The top day carries a small "Highest point" label (no underline). Every trek page has it (owner).
+4. Two or more options only: `section.pk#options`, "How many days do you have?" (`pick.v3.css`): one plain button per option
+   (days, how it starts, nights), side by side. **No graph or bar charts here** (owner, 30 Dec 2026: the climb is drawn once).
+   Then `section.qi#quick` "Quick itinerary" (`quick.v4.css`, `quick.v1.js`; in the Quick menu), the owner's "option D":
+   a dark panel, one climb line with the height at each day and an orange dot on the highest, days in a row under it
+   (below 900px: a list, no line). Each day: plan, walking hours, night; tapping it plays that day on the map.
+   One-option treks have the same panel without the buttons. Every trek page has it.
 5. Intro text and trek photo (full colour; CKP: trekkers among rhododendrons) beside "Trek details": grade gauge, season gauge, Days / Highest point / Longest day
    (plus Climbing skill where known), then `#included`, `#excluded`, `#bring` accordions (`details.acc.tsec`).
 6. `div.tsec#days`: "Day by day" (below). Options only: the 6/5 style switch beside the heading, one section per option.

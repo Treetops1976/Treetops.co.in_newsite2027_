@@ -1,0 +1,13 @@
+/* Trek option chooser: one plain button per option. The climb is drawn once, in the quick itinerary below. */
+#main section.pk{padding-block:clamp(24px,2.4vw,32px) 0}
+.pk h2{margin:0 0 14px;font-size:clamp(1.5rem,3vw,2rem);line-height:1.15}
+.pk-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.pk-opt{all:unset;box-sizing:border-box;cursor:pointer;display:grid;align-content:start;gap:2px;padding:14px;border:1px solid var(--rule);background:#fff;transition:border-color .25s,box-shadow .25s}
+.pk-opt:hover{border-color:var(--ink)}
+.pk-opt:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.pk-opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pk-opt b{font-weight:400;font-size:1.5rem;line-height:1.2;white-space:nowrap;margin-bottom:4px}
+.pk-opt span{font-size:.9375rem;line-height:1.4}
+.pk-opt small{font:400 .75rem var(--mono);text-transform:uppercase;color:var(--ink-soft)}
+@media (width>=700px){.pk-opt{grid-template-columns:auto 1fr;column-gap:22px;align-items:center;padding:14px 18px}.pk-opt b{grid-row:span 2;margin:0}}
+@media (width<420px){.enq .opt-switch{flex-wrap:nowrap}.enq .opt-switch button{padding:0 7px;white-space:nowrap}}
