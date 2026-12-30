@@ -1,0 +1,78 @@
+/* Home: the Base camp story as a short film you scroll through.
+   Phones: four full-width pictures that slide over one another. */
+.cine{background:#0d0f0e;color:#fff}
+.cine ol{list-style:none;margin:0;padding:0}
+.cine-head{padding:48px var(--margin) 24px}.cine-head>*{margin:0}.cine-head .title{margin-top:10px}
+.cine-map{display:none}
+.cine-step{position:sticky;top:64px;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - 64px);overflow:hidden;background:#0d0f0e}
+.cine-step figure{position:absolute;inset:0;margin:0}
+.cine-step figure img{width:100%;height:100%;object-fit:cover}
+.cine-text{position:relative;padding:96px var(--margin) 40px;background:linear-gradient(#0d0f0e00,#0d0f0ec7 34%,#0d0f0ef7)}
+.cine-text>*{margin:0 0 12px}
+.cine-n{font:400 .75rem/1 var(--mono);color:var(--orange)}
+.cine-facts{list-style:none;padding:0;border-top:1px solid #ffffff2e}
+.cine-facts li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #ffffff2e;font-size:.9375rem}
+.cine-facts small,.cine-note{font:400 .75rem/1.6 var(--mono);color:#ffffffb3;white-space:nowrap}
+.cine-links{display:flex;flex-wrap:wrap;gap:0 24px}
+.cine-links a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--orange)}
+.cine-go{display:inline-flex;align-items:center;gap:28px;min-height:50px;padding:0 22px;background:#fff;color:var(--ink);text-decoration:none}
+/* the film */
+.cine-film{display:block;position:relative;z-index:3;padding:40px var(--margin) 56px;color:#fff;text-decoration:none;background:#0d0f0e}
+.cine-window{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;box-shadow:0 0 0 1px #ffffff38,0 30px 70px #000b}
+.cine-window img,.cine-window video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cine-window video{opacity:0;transition:opacity .6s}.cine-window video.on{opacity:1}
+.cine-window:after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,#0000 40%,#0009 140%)}
+.cine-play{position:absolute;z-index:1;left:50%;top:50%;width:68px;height:68px;translate:-50% -50%;border-radius:50%;border:1px solid #fff;background:#00000059;transition:scale .4s,background .4s}
+.cine-play:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid var(--orange);opacity:0}
+.cine-play:after{content:"";position:absolute;left:27px;top:23px;border:solid transparent;border-width:11px 0 11px 18px;border-left-color:#fff}
+.cine-say{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding-top:14px}
+.cine-say b{font-weight:400;font-size:1.125rem}
+.cine-say small{font:400 .6875rem/1.4 var(--mono);color:#ffffffb3;text-transform:uppercase}
+.cine-film:hover .cine-play,.cine-film:focus-visible .cine-play{scale:1.12;background:#000000a6}
+.cine-film:focus-visible{outline:2px solid var(--orange);outline-offset:-6px}
+@media (prefers-reduced-motion:no-preference){.cine-play:before{animation:cine-call 2.4s ease-out infinite}}
+@keyframes cine-call{0%{scale:.8;opacity:.9}70%,100%{scale:1.35;opacity:0}}
+@media (width>=900px){
+.cine.live{height:340svh}
+.cine.live .cine-stage{position:sticky;top:var(--cine-top,104px);height:calc(100svh - var(--cine-top,104px));min-height:520px;overflow:hidden;display:grid;grid-template-columns:var(--col) minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;padding-inline:var(--margin);--col:clamp(340px,30vw,430px)}
+/* the left side melts into the picture: soft focus, then shade, then nothing */
+.cine.live .cine-stage:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;-webkit-backdrop-filter:blur(22px) saturate(.8);backdrop-filter:blur(22px) saturate(.8);-webkit-mask-image:linear-gradient(90deg,#000 24%,#0000 56%);mask-image:linear-gradient(90deg,#000 24%,#0000 56%)}
+.cine.live .cine-stage:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0d0f0ef2 0,#0d0f0ed9 26%,#0d0f0e80 44%,#0d0f0e00 66%),radial-gradient(125% 100% at 62% 45%,#0000 52%,#000a 100%),linear-gradient(#0d0f0e99,#0000 18%,#0000 72%,#0d0f0ecc)}
+.cine.live .cine-head{grid-area:1/1;position:relative;z-index:2;padding:0}
+.cine.live .cine-head .title{font-size:clamp(2rem,3.3vw,3.25rem);line-height:1.04}
+.cine.live .cine-map{display:block;grid-area:2/1;position:relative;z-index:2;width:100%;height:clamp(104px,20svh,176px);margin:clamp(10px,3svh,28px) 0 clamp(10px,3svh,28px);overflow:visible}
+.cine.live .cine-steps,.cine.live .cine-step{display:contents}
+.cine.live figure{opacity:0;overflow:hidden;will-change:opacity,transform}
+.cine.live .cine-step:first-child figure{opacity:1}
+.cine.live figure img{transform:scale(var(--zoom,1.08));transform-origin:65% 75%}
+.cine.live .cine-step:nth-child(1) figure img{object-position:50% 62%}
+.cine.live .cine-step:nth-child(2) figure img{object-position:50% 68%}
+.cine.live .cine-step:nth-child(3) figure img{object-position:50% 80%}
+.cine.live .cine-step:nth-child(4) figure img{object-position:50% 72%}
+.cine.live .cine-text{grid-area:3/1;position:relative;z-index:2;padding:0;background:none;pointer-events:none}
+.cine.live .cine-text>*{opacity:0;translate:0 18px;transition:opacity .3s,translate .5s}
+.cine.live .on .cine-text{pointer-events:auto}
+.cine.live .on .cine-text>*{opacity:1;translate:0 0;transition:opacity .6s .15s,translate .7s .15s cubic-bezier(.2,.7,.2,1)}
+.cine.live .on .cine-text>:nth-child(3){transition-delay:.23s}.cine.live .on .cine-text>:nth-child(4){transition-delay:.31s}.cine.live .on .cine-text>:nth-child(5){transition-delay:.39s}
+.cine.live .cine-text .sub{font-size:1.75rem}
+.cine-way{stroke:#ffffff52;stroke-width:1.2;stroke-dasharray:3 5}
+.cine-walked{stroke:var(--orange);stroke-width:2.4;filter:drop-shadow(0 0 4px #e8932fb3)}
+.cine-stop{cursor:pointer;outline:0}
+.cine-stop :is(rect,circle){fill:#0d0f0e;stroke:#ffffff80;stroke-width:1.2;transition:fill .3s,stroke .3s}
+.cine-stop text{font-family:var(--mono);text-transform:uppercase;transition:fill .3s}
+.cine-num{font-size:9px;fill:#fff}.cine-name{font-size:10px;fill:#ffffffb3}
+.cine-stop.done :is(rect,circle){stroke:var(--orange)}
+.cine-stop.now :is(rect,circle){fill:var(--orange);stroke:var(--orange)}
+.cine-stop.now .cine-num{fill:#131313}.cine-stop.now .cine-name,.cine-stop:hover .cine-name{fill:#fff}
+.cine-stop:focus-visible :is(rect,circle){stroke:#fff;stroke-width:2.5}
+.cine.live .cine-film{position:absolute;right:var(--margin);bottom:clamp(20px,4svh,40px);width:clamp(260px,27vw,440px);padding:0;background:none}
+.cine.live .cine-window{transition:translate .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.cine.live .cine-film:hover .cine-window,.cine.live .cine-film:focus-visible .cine-window{translate:0 -6px;box-shadow:0 0 0 1px var(--orange),0 36px 80px #000d}
+.cine.live .cine-say{text-shadow:0 1px 8px #000}
+}
+@media (width>=900px) and (height<760px){
+.cine.live .cine-head .title{font-size:1.875rem}.cine.live .cine-head .label{margin-bottom:0}
+.cine.live .cine-map{height:104px;margin-block:8px}
+.cine.live .cine-text>*{margin-bottom:8px}.cine.live .cine-text .sub{font-size:1.375rem}
+.cine.live .cine-facts li{padding:4px 0}.cine.live .cine-film{width:260px}
+}

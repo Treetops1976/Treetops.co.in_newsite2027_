@@ -1,7 +1,10 @@
 /* The film player: fills the screen, shows its controls when asked, then gets out of the way. */
-.movie{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;overflow:hidden}
-.movie::backdrop{background:#000}
-.movie-stage{position:relative;width:100%;height:100%;display:grid;place-items:center;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.movie{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#fff;overflow:hidden}
+.movie::backdrop{background:#000000eb;animation:movie-dim .8s ease both}
+.movie.leaving::backdrop{background:transparent;animation:movie-undim .6s ease both}
+@keyframes movie-dim{from{opacity:0}}
+@keyframes movie-undim{from{background:#000000eb}}
+.movie-stage{position:relative;width:100%;height:100%;display:grid;place-items:center;background:#000;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .movie video:focus{outline:0}
 .movie video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 @media (width>=900px){.movie video{inset:64px 5vw 96px;width:90vw;height:calc(100% - 160px)}.movie-stage:fullscreen video{inset:0;width:100%;height:100%}}
@@ -35,3 +38,5 @@
 @media (orientation:portrait) and (pointer:coarse){.movie-hint{display:block}}
 html.movie-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.movie-top,.movie-bar,.movie .movie-big{transition:none}.movie-wait{animation-duration:2s}}
+.movie-stage.moving :is(.movie-top,.movie-bar,.movie-big,.movie-hint){opacity:0;visibility:hidden}
+.movie-top,.movie-bar{transition:opacity .3s,visibility .3s}

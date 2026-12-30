@@ -7,7 +7,35 @@
     MUTED = icon('M4 9v6h4l5 4V5L8 9zM16.5 9.5l5 5M21.5 9.5l-5 5'), FULL = icon('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'),
     SMALL = icon('M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5'), CLOSE = icon('M6 6l12 12M18 6L6 18');
   const clock = s => { s = Math.floor(s || 0); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-  let box, stage, video, seek, time, big, playBtn, muteBtn, fullBtn, end, fail, timer, opener, held, resume = 0;
+  let box, stage, video, seek, time, big, playBtn, muteBtn, fullBtn, end, fail, timer, opener, held, leaving = false, resume = 0;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  // the picture itself travels: from the card on the page to the middle of the screen, and home again
+  const move = open => {
+    const card = (opener.querySelector('[data-movie-frame]') || opener).getBoundingClientRect(), frame = video.getBoundingClientRect();
+    const wide = video.videoWidth || 848, high = video.videoHeight || 480, fit = Math.min(frame.width / wide, frame.height / high);
+    const w = wide * fit, h = high * fit, left = (frame.width - w) / 2, top = (frame.height - h) / 2;
+    const seen = card.bottom > 0 && card.top < innerHeight, scale = seen ? card.width / w : 0.6;
+    const small = seen
+      ? `translate(${card.left - frame.left - left * scale}px, ${card.top + (card.height - h * scale) / 2 - frame.top - top * scale}px) scale(${scale})`
+      : `translate(${frame.width * 0.2}px, ${frame.height * 0.2}px) scale(${scale})`;
+    const picture = [{ transform: small, opacity: seen ? 1 : 0 }, { transform: 'translate(0px, 0px) scale(1)', opacity: 1 }];
+    const dark = [{ backgroundColor: 'rgba(0,0,0,0)' }, { backgroundColor: 'rgba(0,0,0,1)' }];
+    const timing = { duration: open ? 850 : 650, easing: 'cubic-bezier(.76,0,.18,1)', fill: open ? 'none' : 'forwards' };
+    stage.classList.add('moving');
+    video.style.transformOrigin = '0 0';
+    video.style.background = 'transparent';
+    stage.animate(open ? dark : dark.slice().reverse(), timing);
+    return video.animate(open ? picture : picture.slice().reverse(), timing).finished.then(() => { if (open) { video.style.background = ''; stage.classList.remove('moving'); } });
+  };
+  const leave = () => {
+    if (!box || leaving) return;
+    if (calm.matches || document.fullscreenElement) { box.close(); return; }
+    leaving = true;
+    video.pause();
+    stage.classList.add('quiet');
+    box.classList.add('leaving');
+    move(false).finally(() => box?.close());
+  };
 
   const build = link => {
     box = document.createElement('dialog');
@@ -82,7 +110,8 @@
     q('[data-again]').addEventListener('click', () => { video.currentTime = 0; video.play(); });
     q('[data-mute]').addEventListener('click', () => { video.muted = !video.muted; wake(); });
     fullBtn.addEventListener('click', full);
-    q('[data-close]').addEventListener('click', () => box.close());
+    q('[data-close]').addEventListener('click', leave);
+    box.addEventListener('cancel', e => { e.preventDefault(); leave(); });
 
     // a mouse click pauses; a finger tap shows or hides the controls, and a double tap at either side skips
     let lastTap = 0;
@@ -109,7 +138,7 @@
       clearTimeout(timer);
       if (document.fullscreenElement) document.exitFullscreen();
       document.documentElement.classList.remove('movie-open');
-      box.remove(); box = null;
+      box.remove(); box = null; leaving = false;
       held?.play().catch(() => {});
       if (history.state?.movie) history.back();
       opener.focus({ preventScroll: true });
@@ -117,7 +146,7 @@
   };
 
   // the phone's back button closes the film and stays on the page
-  addEventListener('popstate', () => box?.close());
+  addEventListener('popstate', leave);
   links.forEach(link => link.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || box) return;
     e.preventDefault();
@@ -129,6 +158,10 @@
     document.documentElement.classList.add('movie-open');
     history.pushState({ film: true }, '');
     box.showModal();
+    if (!calm.matches) {
+      stage.classList.add('quiet');
+      move(true).finally(() => stage?.classList.remove('quiet'));
+    }
     video.focus();
     video.play().catch(() => {}); // if the browser refuses, the big play button is waiting
   }));
