@@ -1,0 +1,5 @@
+/* five footer logos */
+.recog ul{display:flex;flex-wrap:wrap}
+.recog li{flex:1 1 26%;min-width:0;min-height:112px;aspect-ratio:auto}
+.recog img.on-paper{mix-blend-mode:multiply}
+@media (min-width:900px){.recog li{flex:1 1 0;min-width:0}}
