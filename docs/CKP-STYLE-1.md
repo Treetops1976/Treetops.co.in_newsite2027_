@@ -106,6 +106,6 @@ Load `space.v1.css`: an even, modest gap between parts (owner: large gaps looked
 - Do not show base camp photos or base camp wording on a trek that does not use base camp.
 
 ## Expedition pages (sample: Friendship Peak, awaiting the owner's approval)
-- Keep the 3D route map. Page order: hero, key facts, quick menu, quick itinerary, intro and climb details, before you book, gear (we provide / you bring), the map with a day picker, choose your date, more climbing.
+- Keep the 3D route map. Page order: hero, key facts, quick menu, quick itinerary, intro and climb details, before you book, gear (we provide / you bring), the map with a day picker, photo gallery (owner: every expedition page has one), choose your date, more climbing.
 - `exped.v1.css` and `exped.v1.js`. No sticky bar at the foot.
 - Do the other peaks only after the sample is approved. Do not change trek or other pages while doing so.
