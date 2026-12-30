@@ -11,7 +11,7 @@
 .qi .d,.qi .w,.qi .n,.qi .qi-head{font:400 .6875rem var(--mono);text-transform:uppercase}
 .qi .p,.qi .h{font-size:.9375rem;line-height:1.35}
 .qi .h{text-align:right;white-space:nowrap}
-.qi .top .h{box-shadow:inset 0 -2px 0 var(--orange)}
+.qi .hp{display:inline-block;margin-left:8px;padding:0 6px;border:1px solid var(--orange);font:400 .625rem/1.7 var(--mono);font-style:normal;text-transform:uppercase;white-space:nowrap;vertical-align:1px}
 .qi .w,.qi .n{color:#131313b3}
 .qi .qi-head{display:none}
 /* phones: plan and height on the first line, walking and night under them */
@@ -30,3 +30,4 @@
   .qi a::after{content:"\2192";opacity:.35;font-size:.875rem;transition:opacity .2s,translate .2s}
   .qi a:hover::after{opacity:1;translate:4px 0}
 }
+@media (width<900px){.qi .hp{display:table;margin:3px 0 1px}}
