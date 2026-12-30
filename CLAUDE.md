@@ -31,3 +31,7 @@
 - `treks/chanderkhani-pass/` is the master trek page (owner). Other treks copy its layout; `treks/rani-sui-lake/` is the single-option example: no chooser, no 6/5 switch, no bottom bar. `data-return="drive"` when the itinerary says vehicles bring the group back.
 - Main menu: "Classroom to Nature" (owner's name) opens `/camps/` for schools, colleges and universities; first in the phone menu, styled like every other item (owner: no highlight). Every page with the header carries it, new ones too.
 - `/camps/` is headed "Classroom to Nature" and ends with the institution enquiry form (`_astro/campus.v2.js`, `campus.v1.css`, shares `dates.v2.css`). Name fields required; same three buttons as trek pages; never show a price.
+
+## Repository name (30 Dec 2026)
+- This project is `Treetops1976/upnorth.co.in_newsite2027_`, live at https://treetops1976.github.io/upnorth.co.in_newsite2027_/ (renamed from `Treetops.co.in_newsite2027_`).
+- The Treetops website is a separate project (owner). Nothing for it belongs here.

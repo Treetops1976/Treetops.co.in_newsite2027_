@@ -10,7 +10,7 @@ jobs:
   upload:
     runs-on: ubuntu-latest
     env:
-      PAGES_URL: https://treetops1976.github.io/Treetops.co.in_newsite2027_/
+      PAGES_URL: https://treetops1976.github.io/upnorth.co.in_newsite2027_/
       TEST_URL: https://newsite.upnorth.co.in/
     steps:
       - uses: actions/checkout@v4
