@@ -1,0 +1,6 @@
+/* "Classroom to Nature" enquiry form; card, fields and buttons come from dates.v2.css */
+.cn-form select,.cn-form textarea{box-sizing:border-box;width:100%;min-height:48px;padding:0 12px;border:1px solid var(--ink);border-radius:0;background:var(--paper,#F6F5F1);color:var(--ink);font:inherit}
+.cn-form textarea{min-height:96px;padding:12px;resize:vertical}
+.cn-form select:focus-visible,.cn-form textarea:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.cn-form .cn-full{grid-column:1/-1}
+.cn .yd-send{border-top:1px solid var(--ink)}
