@@ -1,0 +1,23 @@
+/* Every page: logo, address and recognition on the site's light paper. */
+footer .foot .foot-place{margin:56px calc(var(--margin) * -1) 0;padding:44px var(--margin);border:0;background:var(--paper);color:var(--ink);align-items:center}
+footer .foot .foot-place :is(.foot-home address,.recog p){color:var(--ink)}
+footer .foot .foot-place .recog li{background:none;box-shadow:none;border:0;padding:0}
+footer .foot .foot-end{margin-top:0;border-top:0}
+/* see-through marks, sized so they carry the same weight */
+footer .foot .foot-place .recog img{width:auto;max-width:100%;height:auto;max-height:none}
+footer .foot .foot-place .recog ul{display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px}
+footer .foot .foot-place .recog img[data-mark=himachal-tourism]{height:84px}
+footer .foot .foot-place .recog img[data-mark=atoai]{height:68px}
+footer .foot .foot-place .recog img[data-mark=atoa]{height:86px}
+footer .foot .foot-place .recog img[data-mark=imf]{height:70px}
+footer .foot .foot-place .recog img[data-mark=atoahp]{height:90px}
+@media (width<900px){footer .foot .foot-place .recog ul{gap:20px 28px}footer .foot .foot-place .recog img[data-mark]{height:66px}footer .foot .foot-place .recog img[data-mark=atoai],footer .foot .foot-place .recog img[data-mark=imf]{height:54px}}
+footer .foot .foot-place .recog li{min-height:0;aspect-ratio:auto;flex:0 0 auto}footer .foot .foot-place .recog img{position:static;inset:auto;display:block}
+footer .foot .foot-place .recog ul{justify-content:space-between}@media (width<900px){footer .foot .foot-place .recog ul{justify-content:flex-start}}
+
+@media (width>=900px){footer .foot .foot-place .recog ul{flex-wrap:nowrap;gap:clamp(10px,1.8vw,36px);--u:min(1px,.066vw)}
+footer .foot .foot-place .recog img[data-mark=himachal-tourism]{height:calc(84*var(--u))}
+footer .foot .foot-place .recog img[data-mark=atoai]{height:calc(68*var(--u))}
+footer .foot .foot-place .recog img[data-mark=atoa]{height:calc(86*var(--u))}
+footer .foot .foot-place .recog img[data-mark=imf]{height:calc(70*var(--u))}
+footer .foot .foot-place .recog img[data-mark=atoahp]{height:calc(90*var(--u))}}
