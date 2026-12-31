@@ -10,3 +10,11 @@
 .tools-open .tools-count{margin:0 0 0 auto;min-height:44px;display:flex;align-items:center;gap:.5em;font:400 .75rem/1 var(--mono);text-transform:uppercase;color:var(--ink-soft)}
 .tools-open .tools-count .label{margin:0;font:inherit;color:inherit}
 @media (width<900px){.tools.tools-open{gap:16px;margin-bottom:32px}.tools-open .tools-group{width:100%;gap:6px}.tools-open .chip{padding-inline:13px}.tools-open select.chip{width:100%}.tools-open .tools-count{margin:0;min-height:0}}
+/* even spacing: same gap between the three groups, same air above and below */
+.tools.tools-open{column-gap:56px;margin-bottom:32px;padding:24px 0}
+.tools-open .tools-group{flex:0 0 auto;width:max-content;max-width:100%;align-content:flex-start}
+.tools-open .tools-group .label{width:0;min-width:100%}
+#list{scroll-margin-top:160px}
+.section.wrap:has(>.tools-open){padding-top:64px}
+.section.wrap:has(>.tools-open)>p.sub{margin-bottom:32px!important}
+@media (width<900px){.tools.tools-open{margin-bottom:24px;padding:20px 0}.tools-open .tools-group{width:100%}.tools-open .tools-group .label{width:100%}.section.wrap:has(>.tools-open){padding-top:40px}.section.wrap:has(>.tools-open)>p.sub{margin-bottom:24px!important}}
