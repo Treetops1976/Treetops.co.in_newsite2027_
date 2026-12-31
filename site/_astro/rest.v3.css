@@ -19,6 +19,23 @@
 /* logo, address and recognition sit on the site's paper */
 .film.film-calm .foot-place{margin:56px calc(var(--margin) * -1) 0;padding:44px var(--margin);border:0;background:var(--paper);color:var(--ink);align-items:center}
 .film.film-calm .foot-place :is(.foot-home address,.recog p){color:var(--ink)}
-.film.film-calm .foot-place .recog li{background:#fff;box-shadow:0 0 0 1px #1313131a}
+.film.film-calm .foot-place .recog li{background:none;box-shadow:none;border:0;padding:0}
 .film.film-calm .foot-end{margin-top:0;border-top:0}
-.film.film-calm .foot-place .recog img{mix-blend-mode:multiply}
+/* see-through marks, sized so they carry the same weight */
+.film.film-calm .foot-place .recog img{width:auto;max-width:100%;height:auto;max-height:none}
+.film.film-calm .foot-place .recog ul{display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px}
+.film.film-calm .foot-place .recog img[data-mark=himachal-tourism]{height:84px}
+.film.film-calm .foot-place .recog img[data-mark=atoai]{height:68px}
+.film.film-calm .foot-place .recog img[data-mark=atoa]{height:86px}
+.film.film-calm .foot-place .recog img[data-mark=imf]{height:70px}
+.film.film-calm .foot-place .recog img[data-mark=atoahp]{height:90px}
+@media (width<900px){.film.film-calm .foot-place .recog ul{gap:20px 28px}.film.film-calm .foot-place .recog img[data-mark]{height:66px}.film.film-calm .foot-place .recog img[data-mark=atoai],.film.film-calm .foot-place .recog img[data-mark=imf]{height:54px}}
+.film.film-calm .foot-place .recog li{min-height:0;aspect-ratio:auto;flex:0 0 auto}.film.film-calm .foot-place .recog img{position:static;inset:auto;display:block}
+.film.film-calm .foot-place .recog ul{justify-content:space-between}@media (width<900px){.film.film-calm .foot-place .recog ul{justify-content:flex-start}}
+
+@media (width>=900px){.film.film-calm .foot-place .recog ul{flex-wrap:nowrap;gap:clamp(10px,1.8vw,36px);--u:min(1px,.066vw)}
+.film.film-calm .foot-place .recog img[data-mark=himachal-tourism]{height:calc(84*var(--u))}
+.film.film-calm .foot-place .recog img[data-mark=atoai]{height:calc(68*var(--u))}
+.film.film-calm .foot-place .recog img[data-mark=atoa]{height:calc(86*var(--u))}
+.film.film-calm .foot-place .recog img[data-mark=imf]{height:calc(70*var(--u))}
+.film.film-calm .foot-place .recog img[data-mark=atoahp]{height:calc(90*var(--u))}}
