@@ -1,0 +1,12 @@
+/* Treks: filter and sort, always open above the list */
+.tools.tools-open{position:static;display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px 40px;margin:0 0 40px;padding:20px 0;background:none;color:var(--ink);border-block:1px solid #13131326}
+.tools-open .tools-body{display:contents}
+.tools-open .tools-group{display:flex;flex-wrap:wrap;gap:8px}
+.tools-open .tools-group .label{width:100%;margin:0;color:var(--ink-soft)}
+.tools-open .chip{min-height:44px;padding-inline:16px;border:1px solid #13131340;background:transparent;color:var(--ink);font:inherit;font-size:.9375rem}
+.tools-open select.chip{min-width:170px}
+.tools-open button.chip:hover{border-color:var(--ink)}
+.tools-open .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tools-open .tools-count{margin:0 0 0 auto;min-height:44px;display:flex;align-items:center;gap:.5em;font:400 .75rem/1 var(--mono);text-transform:uppercase;color:var(--ink-soft)}
+.tools-open .tools-count .label{margin:0;font:inherit;color:inherit}
+@media (width<900px){.tools.tools-open{gap:16px;margin-bottom:32px}.tools-open .tools-group{width:100%;gap:6px}.tools-open .chip{padding-inline:13px}.tools-open select.chip{width:100%}.tools-open .tools-count{margin:0;min-height:0}}
