@@ -1,0 +1,3 @@
+/* Every page: the same air between the banner and the first words. */
+main>:first-child+.section,main>:first-child+.section-tight{padding-top:64px!important}
+@media (width<900px){main>:first-child+.section,main>:first-child+.section-tight{padding-top:40px!important}}
