@@ -32,7 +32,7 @@ Every further trek page is copied from it. Do not redesign, add or remove things
 3. "Quick menu" side tab (`button.sidetab` + `dialog.sidenav`): Choose days (options only), Quick itinerary, Included, What to bring, Day by day, Photos.
 4. Two or more options only: `section.pk#options`, "How many days do you have?" (`pick.v5.css`): one plain button per option
    (days, how it starts, nights), side by side. **No graph or bar charts here** (owner, 30 Dec 2026: the climb is drawn once).
-   Then `section.qi#quick` "Quick itinerary" (`quick.v8.css`, `quick.v1.js`; in the Quick menu): a sand-coloured panel (#ebe6da; owner dislikes
+   Then `section.qi#quick` "Quick itinerary" (`quick.v9.css`, `quick.v1.js`; in the Quick menu): a sand-coloured panel (#ebe6da; owner dislikes
    the black there) with **one card for each day** (owner, 1 Jan 2027, replacing the line graph, which did not show the details well).
    **No graph here.** Each card: day, plan, height, walking hours and night; orange top edge on the highest day; tapping it plays that day
    on the map. The same cards on climbing, cycling and jeep pages. Every trek page has it.
