@@ -74,6 +74,10 @@ jobs:
             lftp -c "set cmd:fail-exit yes; set ftp:ssl-force yes; set ftp:ssl-protect-data yes; set net:max-retries 3; open --env-password -u '$FTP_USERNAME' 'ftp://$FTP_SERVER'; $1"
           }
           listing=$(run_ftp "cls -1a")
+          # yes/no facts only (the log is public, so no file names are printed)
+          has() { if grep -qE "$1" <<<"$listing"; then echo yes; else echo no; fi; }
+          echo "Folder has ver01: $(has '(^|/)ver01/?$') | WordPress: $(has 'wp-config') | cottage folder: $(has 'treetopscottage') | index.html: $(has '(^|/)index.html$') | deploy: $(has '(^|/)deploy/?$') | public_html: $(has 'public_html') | _astro: $(has '(^|/)_astro/?$')"
+          echo "Items in folder: $(grep -vcE '(^|/)\.\.?/?$' <<<"$listing")"
           # Stop unless the login lands in the test folder: it holds ver01/ and no WordPress
           if ! grep -qE '(^|/)ver01/?$' <<<"$listing" || grep -qE 'wp-config|treetopscottage' <<<"$listing"; then
             echo "This login does not open the test site folder. Nothing was uploaded."; exit 1
