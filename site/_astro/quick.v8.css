@@ -1,0 +1,18 @@
+/* "Quick itinerary": one card for each day (owner). Tap a day to see it on the map. */
+#main section.qi{padding-block:clamp(24px,2.4vw,32px)}
+#main section.pk+section.qi{padding-top:8px}
+.qd{background:#ebe6da;color:#2b2a27;border:1px solid #c9c2b1;padding:14px 16px 16px}
+.qd-top{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}
+.qd h2{margin:0;font-weight:400;font-size:1.25rem;line-height:1.2}
+.qd-hint,.qd-d,.qd-s{font:400 .6875rem/1.6 var(--mono);text-transform:uppercase;color:#6b665a}
+.qd-hint{margin:0}
+.qd ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.qd li{display:grid}
+.qd a{display:flex;flex-direction:column;gap:8px;padding:16px;background:#f6f5f1;border-top:3px solid #c9c2b1;color:inherit;text-decoration:none;transition:background .2s}
+.qd a:hover{background:#fff}
+.qd a:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+.qd a.qd-peak{background:#fff;border-top-color:var(--orange)}
+.qd-peak .qd-d{color:#9a5a0c}
+.qd-p{font-size:1.0625rem;line-height:1.35}
+.qd-h{order:1;margin-top:auto;padding-top:10px;border-top:1px solid #c9c2b1;font-size:1.125rem}
+.qd-s{order:2}
