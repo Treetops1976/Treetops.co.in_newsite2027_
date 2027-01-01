@@ -1,0 +1,6 @@
+/* Landing pages: let the photos show in full colour. The files are not changed. */
+.hero-page.sky .shade:after{background:linear-gradient(90deg,#13131385,#1313134d 34%,#0000 62%),linear-gradient(#13131366,#0000 30%,#0000 70%,#13131359)}
+.hero-page:not(.sky) .shade:after{background:linear-gradient(#13131366,#0000 28%,#13131333 55%,#13131394)}
+.hero-page>.ph img{filter:saturate(1.18) contrast(1.05)}
+.card-top .ph img:not([src*="/tile-"]),.portrait.photo img{filter:saturate(1.1) contrast(1.03)}
+.hero-page>:is(h1,p,.opener,.sub){text-shadow:0 1px 18px #13131373}
