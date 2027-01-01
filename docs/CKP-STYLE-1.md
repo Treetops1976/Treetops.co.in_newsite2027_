@@ -32,11 +32,10 @@ Every further trek page is copied from it. Do not redesign, add or remove things
 3. "Quick menu" side tab (`button.sidetab` + `dialog.sidenav`): Choose days (options only), Quick itinerary, Included, What to bring, Day by day, Photos.
 4. Two or more options only: `section.pk#options`, "How many days do you have?" (`pick.v5.css`): one plain button per option
    (days, how it starts, nights), side by side. **No graph or bar charts here** (owner, 30 Dec 2026: the climb is drawn once).
-   Then `section.qi#quick` "Quick itinerary" (`quick.v7.css`, `quick.v1.js`; in the Quick menu), the owner's "option D":
-   a sand-coloured panel (#ebe6da; owner dislikes the black there), one line from Naggar up to the top, **never back down and never Naggar at both ends** (owner, twice), one point per place,
-   and each day listed under the place where it ends (return and departure days in one row below, starting under Naggar), orange dot on the top;
-   (below 900px: a list, no line). Each day: plan, walking hours, night; tapping it plays that day on the map.
-   One-option treks have the same panel without the buttons. Every trek page has it.
+   Then `section.qi#quick` "Quick itinerary" (`quick.v8.css`, `quick.v1.js`; in the Quick menu): a sand-coloured panel (#ebe6da; owner dislikes
+   the black there) with **one card for each day** (owner, 1 Jan 2027, replacing the line graph, which did not show the details well).
+   **No graph here.** Each card: day, plan, height, walking hours and night; orange top edge on the highest day; tapping it plays that day
+   on the map. The same cards on climbing, cycling and jeep pages. Every trek page has it.
 5. Intro text and trek photo (full colour; CKP: trekkers among rhododendrons) beside "Trek details": grade gauge, season gauge, Days / Highest point / Longest day
    (plus Climbing skill where known), then `#included`, `#excluded`, `#bring` accordions (`details.acc.tsec`).
 6. `div.tsec#days`: "Day by day" (below). Options only: the 6/5 style switch beside the heading, one section per option.
@@ -96,7 +95,6 @@ Load `space.v1.css`: an even, modest gap between parts (owner: large gaps looked
 
 ## Loops, crossings and two routes (30 Dec 2026)
 - Newer trek pages use `journey.v11.js`: `data-go` may join any two stops (loops), `data-drive="0-1,0-4"` lists road stretches.
-- Quick itinerary: the line stops at the highest point; later days sit in the row below.
 - Two or three routes of one trek (Dhana Kunnu Pass, Bhrigu Lake): buttons `data-pick="north|ridge"`, headed "Which route would you like?", `dates.v3.js`.
 - Trek photos on the newer pages are placeholders until the owner sends each trek's own.
 
