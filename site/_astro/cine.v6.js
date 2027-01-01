@@ -25,55 +25,21 @@
     });
     // the orange line moves with the scroll, lighting each activity as it reaches it
     const walk = clamp((p - 0.6) / 2.2);
-    if (!showing) paint(walk);
+    paint(walk);
     if (at === now) return;
     now = at;
     steps.forEach((s, i) => s.classList.toggle('on', i === at));
     steps.forEach((s, i) => box.classList.toggle('at' + (i + 1), i === at));
   };
-  // the five activities: tap one to see it; left alone, they take turns
-  const buttons = [...box.querySelectorAll('[data-pick]')], shows = [...box.querySelectorAll('.cine-shows figure')],
-    link = box.querySelector('.way-go'), rail = box.querySelector('.cine-map .rail');
-  let showing = false, way = -1, timer = 0, seen = false, held = false;
-  const WAIT = 3000, TURN = 3600;
+  // the five activities are links to their pages; the orange line lights them as you scroll
+  const buttons = [...box.querySelectorAll('[data-pick]')], rail = box.querySelector('.cine-map .rail');
   function paint(walk) {
     if (!rail) return;
     rail.style.setProperty('--walk', walk);
     buttons.forEach((b, i) => b.parentElement.classList.toggle('lit', walk > 0 && walk >= i / 4 - 0.001));
   }
-  const load = i => { const img = shows[i].firstElementChild; if (!img.src) img.src = img.dataset.src; };
-  function show(i) {
-    way = i; showing = true; load(i); load((i + 1) % shows.length);
-    box.classList.add('showing');
-    shows.forEach((f, k) => f.classList.toggle('on', k === i));
-    buttons.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-    link.href = buttons[i].dataset.href; link.textContent = buttons[i].dataset.word + ' \u2197'; link.hidden = false;
-    paint(i / 4);
-  }
-  function rest() {
-    if (!showing) return;
-    showing = false; way = -1;
-    box.classList.remove('showing');
-    shows.forEach(f => f.classList.remove('on'));
-    buttons.forEach(b => b.setAttribute('aria-pressed', false));
-    link.hidden = true;
-  }
-  const turn = wait => {
-    clearTimeout(timer);
-    if (calm.matches || held) return;
-    timer = setTimeout(() => {
-      if (seen && wide.matches && !document.hidden) show((way + 1) % buttons.length);
-      turn(TURN);
-    }, wait);
-  };
-  buttons.forEach((b, i) => {
-    b.addEventListener('click', () => { show(i); turn(TURN * 2); });
-    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { show(i); clearTimeout(timer); } });
-    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') turn(TURN); });
-    b.addEventListener('focus', () => { show(i); clearTimeout(timer); });
-  });
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) turn(WAIT); else { clearTimeout(timer); rest(); } }, { threshold: 0.6 }).observe(stage);
-  addEventListener('scroll', () => { if (seen) { rest(); turn(WAIT); ask(); } }, { passive: true });
+  buttons.forEach(b => b.addEventListener('click', () => location.assign(b.dataset.href)));
+  addEventListener('scroll', () => ask(), { passive: true });
 
   // 01 to 04: jump to any part of the story
   steps.forEach((s, i) => {
@@ -94,7 +60,6 @@
   };
   steps.forEach((s, i) => s.addEventListener('focusin', () => go(i)));
   const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(draw); } };
-  addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', () => { now = -1; ask(); });
   draw();
 
