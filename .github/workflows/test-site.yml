@@ -1,4 +1,5 @@
 name: Upload to test site
+# This branch: home page only, as a connection test.
 # Runs only when someone presses "Run workflow". Uploads to newsite.upnorth.co.in, never the main site.
 on:
   workflow_dispatch:
@@ -23,6 +24,31 @@ jobs:
           rm _site/robots.txt _site/.nojekyll
           cp site/.htaccess _site/.htaccess
           cp site/_astro/.htaccess _site/_astro/.htaccess
+      - name: Keep only the home page and the files it uses
+        run: |
+          python3 - <<'PY'
+          import os, re, shutil
+          root, out = '_site', '_up'
+          every = []
+          for d, _, fs in os.walk(root):
+              every += [os.path.relpath(os.path.join(d, f), root) for f in fs]
+          pool = [f for f in every if not f.endswith('.html') and not os.path.basename(f).startswith('.')]
+          keep, todo = {'index.html'}, ['index.html']
+          while todo:
+              f = todo.pop()
+              if not f.endswith(('.html', '.css', '.js', '.json', '.webmanifest', '.svg')):
+                  continue
+              text = open(os.path.join(root, f), encoding='utf-8', errors='ignore').read()
+              for g in pool:
+                  name = os.path.basename(g)
+                  if g not in keep and re.search(r'(?<![\w.-])' + re.escape(name) + r'(?![\w-])', text):
+                      keep.add(g); todo.append(g)
+          for f in keep:
+              os.makedirs(os.path.dirname(os.path.join(out, f)), exist_ok=True)
+              shutil.copy(os.path.join(root, f), os.path.join(out, f))
+          size = sum(os.path.getsize(os.path.join(out, f)) for f in keep)
+          print(len(keep), 'files,', round(size / 1e6, 1), 'MB')
+          PY
       - name: Upload over encrypted FTP
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
@@ -53,6 +79,6 @@ jobs:
             echo "This login does not open the test site folder. Nothing was uploaded."; exit 1
           fi
           # adds and replaces files; never deletes anything on the server
-          run_ftp "mirror -R --parallel=2 --no-perms _site/ ./"
+          run_ftp "mirror -R --parallel=2 --no-perms _up/ ./"
       - name: Check the test site shows this version
         run: curl -fsS "$TEST_URL?c=$GITHUB_RUN_ID" | grep -F "$LABEL" > /dev/null && echo "Live - $LABEL"
