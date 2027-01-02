@@ -2,6 +2,7 @@
 // Where a day walks and then goes by road, the coach waits at the road head until the walker is aboard.
 // data-stops: [name, height]; data-go on a day: stops walked, in order (any pair: loops work);
 // data-stretch: how much wider than true scale a long route may be drawn, e.g. "1.5".
+// data-straight: stretches drawn as a straight line instead of a winding one.
 // data-drive: stretches done by road, as pairs "0-1,0-4".
 // data-below: stop numbers whose name sits under the point, to keep clear of another line.
 (() => {
@@ -134,11 +135,12 @@
     const pairs = [...new Set(days.flatMap(d => { const g = d.dataset.go.split(',').map(Number); return g.slice(1).map((v, k) => key(g[k], v)); }))].map(p => p.split('-').map(Number));
     const top = pos[rise.indexOf(Math.max(...rise))];
     const { levels } = ground(pos, rise, pairs, top);
+    const straight = (sec.dataset.straight ?? '').split(',');
     // each stretch as a winding line over the ground, from the lower stop number to the higher
     const legs = new Map(pairs.map(([from, to]) => {
       const a = pos[from], b = pos[to], dx = b[0] - a[0], dy = b[1] - a[1];
       return [key(from, to), Array.from({ length: 33 }, (_, q) => {
-        const t = q / 32, w = Math.sin(t * Math.PI) * (.09 * Math.sin(t * 7 + from * 2));
+        const t = q / 32, w = straight.includes(key(from, to)) ? 0 : Math.sin(t * Math.PI) * (.09 * Math.sin(t * 7 + from * 2));
         const x = a[0] + dx * t - dy * w, y = a[1] + dy * t + dx * w;
         return [x, y, rise[from] + (rise[to] - rise[from]) * t];
       })];
