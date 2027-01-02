@@ -1,0 +1,18 @@
+/* Guest reviews: compact dark cards in one row that slides sideways */
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.rail-head .title{margin:0;font-size:clamp(1.75rem,3vw,2.5rem)}
+.quotes.rail{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/4);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.quotes.rail::-webkit-scrollbar{display:none}
+.quotes.rail blockquote{scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;margin:0;padding:20px;border:0;border-top:3px solid #E8932F;background:#131313;color:#F6F5F1}
+.quotes.rail blockquote.g:before{content:"★★★★★";content:"★★★★★" / "5 out of 5 stars";color:#E8932F;font-size:.875rem;letter-spacing:3px;line-height:1}
+.quotes.rail blockquote p{font-size:.9375rem;line-height:1.45;margin:0}
+.quotes.rail footer{margin-top:auto;padding-top:8px;color:#F6F5F1a6;font-size:.6875rem}
+.rail-nav{display:flex;align-items:center;gap:8px;flex:none}
+.rail-nav[hidden]{display:none}
+.rail-nav span{margin-right:8px;font:400 .75rem var(--mono);color:var(--ink-soft)}
+.rail-nav button{all:unset;box-sizing:border-box;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--rule);cursor:pointer;font:400 1.125rem var(--mono)}
+.rail-nav button:hover{background:#131313;color:#F6F5F1}
+.rail-nav button:focus-visible{outline:2px solid #E8932F;outline-offset:2px}
+.rail-nav button:disabled{opacity:.3;cursor:default;background:none;color:inherit}
+@media(max-width:1199px){.quotes.rail{grid-auto-columns:calc((100% - 24px)/3)}}
+@media(max-width:899px){.quotes.rail{grid-auto-columns:78%}.rail-nav span{display:none}}
