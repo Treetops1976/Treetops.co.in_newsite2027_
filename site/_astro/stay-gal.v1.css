@@ -1,0 +1,22 @@
+/* Base camp: the hut and tent collages open a full-screen photo viewer */
+.acA .mosaic figure{position:relative}
+.acA .mosaic figure img{transition:transform .8s var(--out)}
+.acA .mosaic:hover figure:hover img{transform:scale(1.04)}
+.acA .mosaic figure .stg-hit{all:unset;position:absolute;inset:0;cursor:zoom-in;z-index:1;background:transparent!important}
+.acA .mosaic figure .stg-hit:focus-visible{outline:2px solid var(--orange);outline-offset:-4px}
+.stg-label{position:absolute;left:0;bottom:0;display:flex;align-items:baseline;gap:12px;padding:12px 16px;background:var(--ink);color:#fff;font-size:1rem;line-height:1.3;transition:background-color var(--quick),color var(--quick)}
+.stg-label small{font:400 .6875rem var(--mono);text-transform:uppercase;opacity:.75}
+.acA .mosaic:hover .stg-label{background:var(--orange);color:var(--ink)}
+.stg{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#0c0c0cf7;color:#fff}
+.stg[open]{display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr)}
+.stg button:not(.stg-hit){all:unset;cursor:pointer;box-sizing:border-box;min-width:48px;min-height:48px;padding:0 14px;font:400 .8125rem var(--mono);text-transform:uppercase;text-align:center}
+.stg button:focus-visible{outline:2px solid var(--orange)!important}
+.stg-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 6px}
+.stg-tabs{display:flex;flex-wrap:wrap}
+.stg .stg-tabs button{font:400 1.0625rem/48px "Host Grotesk",sans-serif;text-transform:none;border-bottom:2px solid transparent;color:#fff9}
+.stg .stg-tabs button[aria-pressed=true]{color:#fff;border-color:var(--orange)}
+.stg figure{margin:0;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 12px;touch-action:pan-y pinch-zoom}
+.stg img{width:100%;height:100%;object-fit:contain}
+.stg-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 6px}
+.stg-foot p{margin:0;text-align:center;font-size:.9375rem}
+.stg-foot b{display:block;font:400 .6875rem var(--mono);text-transform:uppercase;color:var(--orange)}
