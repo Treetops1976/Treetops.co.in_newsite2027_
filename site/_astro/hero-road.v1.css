@@ -1,0 +1,15 @@
+/* Manali to Leh banner: snow peaks clear of the menu, riders clear of the title, words on the open road */
+.hero-page.road{min-height:min(92svh,62vw);padding-bottom:84px;padding-left:max(27vw,var(--margin));gap:10px}
+.hero-page.road>.ph{--focus:50% 22%!important}
+.hero-page.road:not(.sky) .shade:after{background:linear-gradient(#131313a6,#13131326 24%,#13131300 46%,#1313138c 82%,#131313b8)}
+.hero-page.road>.opener{max-width:none!important;font-size:clamp(36px,3.9vw,76px);line-height:1.05;text-shadow:0 1px 18px #13131399}
+.hero-page.road>.sub{max-width:none!important;font-size:clamp(16px,1.25vw,22px);line-height:1.35;text-shadow:0 1px 12px #131313b3}
+@media (max-width:899px){
+.hero-page.road{min-height:min(94svh,860px);padding-left:var(--margin);padding-bottom:72px;gap:8px}
+.hero-page.road>.ph{--focus:73% 50%!important}
+.hero-page.road:not(.sky) .shade:after{background:linear-gradient(#13131399,#1313131a 26%,#13131300 48%,#131313a6 74%,#131313c7)}
+.hero-page.road>.sub{font-size:17px}}
+@media (min-width:900px) and (max-height:760px){
+.hero-page.road{min-height:min(97svh,62vw);padding-bottom:50px;gap:5px}
+.hero-page.road>.ph{--focus:50% 34%!important}
+.hero-page.road>.opener{font-size:clamp(34px,3.3vw,60px)}}
