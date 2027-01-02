@@ -2,6 +2,15 @@ name: Upload to test site
 # Runs only when someone presses "Run workflow". Uploads to newsite.upnorth.co.in, never the main site.
 on:
   workflow_dispatch:
+    inputs:
+      list_only:
+        description: Only show what is in the test folder; change nothing
+        type: boolean
+        default: false
+      clean:
+        description: Remove everything from the test folder that is not in this upload
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -16,15 +25,21 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build with the same version and time as GitHub Pages
         run: |
-          label=$(curl -fsS "$PAGES_URL?c=$GITHUB_RUN_ID" | grep -oP 'white-space:nowrap">\K[^<]+' | head -1)
-          SITE_VERSION="${label%% · *}" SITE_STAMP="${label#* · }" python3 tools/build-pages.py ""
+          page=$(curl -fsS "$PAGES_URL?c=$GITHUB_RUN_ID")
+          version=$(grep -oP 'data-version="\K[^"]+' <<<"$page" | head -1)
+          label=$(grep -oP 'white-space:nowrap">\K[^<]+' <<<"$page" | head -1)
+          SITE_VERSION="$version" SITE_STAMP="$label" python3 tools/build-pages.py ""
           echo "LABEL=$label" >> "$GITHUB_ENV"
           # the test site keeps its own robots.txt, which blocks search engines
           rm _site/robots.txt _site/.nojekyll
           cp site/.htaccess _site/.htaccess
           cp site/_astro/.htaccess _site/_astro/.htaccess
+          # marks the folder as the test site, so a later upload can check it is in the right place
+          echo "UpNorth test site" > _site/.upnorth-test-site
       - name: Upload over encrypted FTP
         env:
+          LIST_ONLY: ${{ inputs.list_only }}
+          CLEAN: ${{ inputs.clean }}
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
@@ -48,11 +63,20 @@ jobs:
             lftp -c "set cmd:fail-exit yes; set ftp:ssl-force yes; set ftp:ssl-protect-data yes; set net:max-retries 3; open --env-password -u '$FTP_USERNAME' 'ftp://$FTP_SERVER'; $1"
           }
           listing=$(run_ftp "cls -1a")
-          # Stop unless the login lands in the test folder: it holds ver01/ and no WordPress
-          if ! grep -qE '(^|/)ver01/?$' <<<"$listing" || grep -qE 'wp-config|treetopscottage' <<<"$listing"; then
+          # Stop unless the login lands in the test folder: it holds ver01/ or our marker, and no WordPress
+          if ! grep -qE '(^|/)(ver01/?|\.upnorth-test-site)$' <<<"$listing" || grep -qE 'wp-config|wp-content|treetopscottage' <<<"$listing"; then
             echo "This login does not open the test site folder. Nothing was uploaded."; exit 1
           fi
-          # adds and replaces files; never deletes anything on the server
-          run_ftp "mirror -R --parallel=2 --no-perms _site/ ./"
+          echo "--- In the test folder before this run ---"; echo "$listing"
+          if [ "$LIST_ONLY" = true ]; then exit 0; fi
+          if [ "$CLEAN" = true ]; then
+            # the server's own robots.txt, certificate folder and cgi-bin are left alone
+            run_ftp "mirror -R --delete --transfer-all --parallel=2 --no-perms --exclude '^robots\.txt$' --exclude '^\.well-known/' --exclude '^cgi-bin/' --exclude '^\.ftpquota$' _site/ ./"
+          else
+            # adds and replaces files; deletes nothing on the server
+            run_ftp "mirror -R --parallel=2 --no-perms _site/ ./"
+          fi
+          echo "--- In the test folder after this run ---"; run_ftp "cls -1a"
       - name: Check the test site shows this version
+        if: ${{ !inputs.list_only }}
         run: curl -fsS "$TEST_URL?c=$GITHUB_RUN_ID" | grep -F "$LABEL" > /dev/null && echo "Live - $LABEL"

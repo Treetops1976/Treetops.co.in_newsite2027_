@@ -22,7 +22,8 @@ version = os.environ.get("SITE_VERSION") or (f"v1.{int(run) - 1:02d}" if run els
 ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 stamp = os.environ.get("SITE_STAMP") or datetime.datetime.now(ist).strftime("%d %b %Y, %H:%M IST")
 place = '<span class="head-place">Higher, together</span>'
-badge = place.replace("</span>", f' <small style="text-transform:none;opacity:.6;margin-left:.5em;white-space:nowrap">{version} · {stamp}</small></span>')
+# The version number is kept in the page for tracking but not shown (owner, 2 Jan 2027).
+badge = place.replace("</span>", f' <small data-version="{version}" style="text-transform:none;opacity:.6;margin-left:.5em;white-space:nowrap">{stamp}</small></span>')
 
 names = "|".join(re.escape(p.name) + ("/" if p.is_dir() else "") for p in src.iterdir() if not p.name.startswith("."))
 # "/_astro/..., url(/drawings/..., srcset ", /_astro/...", meta refresh "url=/treks/", and the home link "/"
