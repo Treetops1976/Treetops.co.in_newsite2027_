@@ -1,0 +1,15 @@
+/* Cycling page: tall photo beside the opening text and ride details, both sides the same height */
+.ride-over .p{position:relative;aspect-ratio:4/5;overflow:hidden}
+.ride-over .p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.ride-over .r{margin-top:28px}
+.ride-over h2.sub{text-wrap:balance}
+.ride-over .r>p{margin-top:16px;max-width:60ch}
+.ride-over .gauge{margin-block:26px}
+.ride-over .gauge.season li{font-size:.7rem}
+
+@media(min-width:900px){.ride-over{display:grid;grid-template-columns:5fr 7fr;column-gap:clamp(40px,5vw,88px);align-items:start}
+.ride-over .p{aspect-ratio:auto;height:100%;max-height:760px;min-height:560px}
+.ride-over .r{margin-top:0}
+.ride-over h2.sub{font-size:clamp(26px,2.35vw,38px);line-height:1.15}
+.ride-over .gauge{margin-block:30px}
+.ride-over details:last-of-type{margin-bottom:0}}
