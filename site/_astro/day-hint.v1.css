@@ -1,0 +1,8 @@
+/* A quiet "tap a day" pointer over the day bar, gone after the first choice */
+.jr-bar{position:relative}
+.dayhint{position:absolute;bottom:calc(100% + 8px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;opacity:0;transition:opacity .6s;z-index:6;white-space:nowrap}
+.dayhint.on{opacity:1}
+.dayhint b{font:400 .6875rem/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:#fff;background:#131313d9;padding:7px 10px;border:1px solid #fff2}
+.dayhint i{width:8px;height:8px;border:solid var(--orange);border-width:0 2px 2px 0;transform:rotate(45deg);animation:dayhint 1.8s ease-in-out infinite}
+@keyframes dayhint{0%,100%{translate:0 -2px;opacity:.55}50%{translate:0 3px;opacity:1}}
+@media (prefers-reduced-motion:reduce){.dayhint i{animation:none}}
