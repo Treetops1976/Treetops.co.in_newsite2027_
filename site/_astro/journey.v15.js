@@ -1,6 +1,7 @@
 // Day by day: tap a day and a marker walks that day's stretch over a 3D contour mountain (schematic).
 // Where a day walks and then goes by road, the coach waits at the road head until the walker is aboard.
 // data-stops: [name, height]; data-go on a day: stops walked, in order (any pair: loops work);
+// data-stretch: how much wider than true scale a long route may be drawn, e.g. "1.5".
 // data-drive: stretches done by road, as pairs "0-1,0-4".
 // data-below: stop numbers whose name sits under the point, to keep clear of another line.
 (() => {
@@ -176,9 +177,10 @@
       const L = wide ? story.offsetWidth - 20 : 0, T = wide ? 0 : story.offsetHeight - 10, H = h - T, cw = w - L;
       const at = pos.map((p, k) => raw(p[0], p[1], rise[k]));
       const xsA = at.map(p => p[0]), ysA = at.map(p => p[1]);
-      const sc = Math.min((cw - (w < 500 ? 110 : 190)) / (Math.max(...xsA) - Math.min(...xsA)), (H - (wide ? 140 : 110)) / (Math.max(...ysA) - Math.min(...ysA)));
-      const ox = L + cw / 2 + (wide ? 20 : 8) - sc * (Math.max(...xsA) + Math.min(...xsA)) / 2, oy = T + H / 2 + 20 - sc * (Math.max(...ysA) + Math.min(...ysA)) / 2;
-      const pt = (x, y, m) => { const p = raw(x, y, m); return [ox + p[0] * sc, oy + p[1] * sc, p[2]]; };
+      const fitW = (cw - (w < 500 ? 110 : 190)) / (Math.max(...xsA) - Math.min(...xsA)), fitH = (H - (wide ? 140 : 110)) / (Math.max(...ysA) - Math.min(...ysA));
+      const sc = Math.min(fitW, fitH), sx = Math.min(fitW, sc * (Number(sec.dataset.stretch) || 1));
+      const ox = L + cw / 2 + (wide ? 20 : 8) - sx * (Math.max(...xsA) + Math.min(...xsA)) / 2, oy = T + H / 2 + 20 - sc * (Math.max(...ysA) + Math.min(...ysA)) / 2;
+      const pt = (x, y, m) => { const p = raw(x, y, m); return [ox + p[0] * sx, oy + p[1] * sc, p[2]]; };
 
       ranges(ctx, w, h, T + 8, yaw);
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
