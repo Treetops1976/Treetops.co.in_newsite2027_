@@ -1,6 +1,8 @@
 // Day by day: tap a day and a marker walks that day's stretch over a 3D contour mountain (schematic).
+// Where a day walks and then goes by road, the coach waits at the road head until the walker is aboard.
 // data-stops: [name, height]; data-go on a day: stops walked, in order (any pair: loops work);
 // data-drive: stretches done by road, as pairs "0-1,0-4".
+// data-below: stop numbers whose name sits under the point, to keep clear of another line.
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -143,6 +145,16 @@
 
     let i = 0, go = [0], t0 = 0, walked = 1, scrolled = 0, yaw = 0, drag = 0, hover = 0, running = false;
     const way = () => days[i].dataset.go.split(',').map(Number);
+    // the first road stretch that follows a walked one, or -1
+    const roadHead = () => go.findIndex((s, k) => k > 0 && k < go.length - 1 && drive.has(key(s, go[k + 1])) && !drive.has(key(go[k - 1], s)));
+    const WALK = .55, BOARD = .17; // shares of such a day spent walking and getting aboard
+    const ease = v => v * v * (3 - 2 * v);
+    const along = (walked, head) => {
+      if (head < 0) return walked < .5 ? 2 * walked * walked : 1 - (2 - 2 * walked) ** 2 / 2;
+      const at = head / (go.length - 1);
+      if (walked < WALK) return at * ease(walked / WALK);
+      return at + (1 - at) * ease(clamp((walked - WALK - BOARD) / (1 - WALK - BOARD)));
+    };
     const path = () => go.slice(1).reduce((all, b, k) => {
       const a = go[k], leg = legs.get(key(a, b));
       return all.concat(b > a ? leg : leg.slice().reverse());
@@ -198,7 +210,7 @@
       legs.forEach((leg, k) => { ctx.setLineDash(drive.has(k) ? [12, 8] : [2, 7]); line(leg); });
       ctx.setLineDash([]);
 
-      const route = path(), f = walked < .5 ? 2 * walked * walked : 1 - (2 - 2 * walked) ** 2 / 2;
+      const route = path(), head = roadHead(), f = along(walked, head);
       let here = [pos[go[0]][0], pos[go[0]][1], rise[go[0]]];
       if (route.length) {
         const q = f * (route.length - 1), k = Math.floor(q), a = route[k], b = route[Math.min(k + 1, route.length - 1)];
@@ -217,7 +229,7 @@
         ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(base[0], base[1]); ctx.stroke(); ctx.setLineDash([]);
         ctx.beginPath(); ctx.arc(p[0], p[1], 6, 0, 7); ctx.fillStyle = '#1d2630'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
         ctx.font = '13px "Host Grotesk",sans-serif';
-        const half = ctx.measureText(name).width / 2 + 6, x = clamp(p[0], half, w - half - (w < 500 ? 22 : 0)), y = p[1] - (alt ? 58 : 44);
+        const half = ctx.measureText(name).width / 2 + 6, x = clamp(p[0], half, w - half - (w < 500 ? 22 : 0)), y = p[1] + ((sec.dataset.below ?? '').split(',').includes(String(k)) ? 27 : -(alt ? 58 : 44));
         const box = [x - half, y - 13, x + half, y + (alt ? 17 : 4)];
         if (taken.some(t => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1])) return;
         taken.push(box);
@@ -231,24 +243,42 @@
       const face = !route.length ? 1 : moving && Math.abs(next[0] - p[0]) > .5 ? Math.sign(next[0] - p[0]) : back ? -1 : 1;
       const home = pt(pos[0][0], pos[0][1], rise[0]), gate = [home[0] - 34, home[1] + 14], far = L + (wide ? 10 : -40);
       const road = [far, Math.min(h - 8, gate[1] + 34)];
-      const ease = v => v * v * (3 - 2 * v);
-      const along = v => [road[0] + (gate[0] - road[0]) * v, road[1] + (gate[1] - road[1]) * v];
-      const arrival = i === 0, leaving = i === days.length - 1;
-      if (arrival || leaving) {
+      const onRoad = v => [road[0] + (gate[0] - road[0]) * v, road[1] + (gate[1] - road[1]) * v];
+      const arrival = i === 0, leaving = i === days.length - 1 && go.length < 2;
+      if (arrival || i === days.length - 1 && go[go.length - 1] === 0) {
         ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.5; ctx.setLineDash([12, 8]);
         ctx.beginPath(); ctx.moveTo(...road); ctx.lineTo(...gate); ctx.lineTo(home[0], home[1]); ctx.stroke(); ctx.setLineDash([]);
       }
       if (arrival) {
         // the coach pulls in, then our walker steps out
-        const v = ease(clamp(walked / .7)), q = along(v);
+        const v = ease(clamp(walked / .7)), q = onRoad(v);
         bus(ctx, q[0], q[1], 1, clamp(walked * 5));
         const out = clamp((walked - .72) / .28);
         if (out) hiker(ctx, gate[0] + (home[0] - gate[0]) * out, gate[1] + (home[1] - gate[1]) * out, 1, out < 1 ? now * .016 : 0, clamp(out * 3));
       } else if (leaving) {
         // back on board, and the coach leaves base camp
-        const board = clamp(walked / .25), v = ease(clamp((walked - .3) / .7)), q = along(1 - v);
+        const board = clamp(walked / .25), v = ease(clamp((walked - .3) / .7)), q = onRoad(1 - v);
         if (board < 1) hiker(ctx, home[0] + (gate[0] - home[0]) * board, home[1] + (gate[1] - home[1]) * board, -1, now * .016, 1 - board * board);
         bus(ctx, q[0], q[1], walked > .3 ? -1 : 1, still ? .9 : 1 - clamp((walked - .8) / .2));
+      } else if (head > 0) {
+        // walk down, get aboard the waiting coach, then ride
+        const stop = pt(pos[go[head]][0], pos[go[head]][1], rise[go[head]]), onward = pt(pos[go[head + 1]][0], pos[go[head + 1]][1], rise[go[head + 1]]);
+        const way = onward[0] < stop[0] ? -1 : 1, seat = [stop[0] + way * 34, stop[1] + 6];
+        if (walked < WALK) {
+          bus(ctx, seat[0], seat[1], way, 1);
+          hiker(ctx, p[0], p[1], face, now * .016, 1);
+        } else if (walked < WALK + BOARD) {
+          const on = (walked - WALK) / BOARD;
+          bus(ctx, seat[0], seat[1], way, 1);
+          hiker(ctx, stop[0] + (seat[0] - stop[0]) * on, stop[1] + (seat[1] - stop[1]) * on, way, now * .016, 1 - on ** 3);
+        } else if (walked < 1) {
+          // the coach eases from where it waited onto the road
+          const join = 1 - clamp((walked - WALK - BOARD) / .1);
+          bus(ctx, p[0] + (seat[0] - stop[0]) * join, p[1] + (seat[1] - stop[1]) * join, face, 1);
+        } else {
+          bus(ctx, p[0] + way * 34, p[1] + 6, way, 1);
+          hiker(ctx, p[0], p[1], face, 0, 1);
+        }
       } else {
         // stretches done by road are ridden, the rest walked
         const at = Math.min(go.length - 2, Math.floor(f * (go.length - 1)));
@@ -268,7 +298,7 @@
 
     // draws only while something is moving
     const frame = now => {
-      const ms = i === 0 || i === days.length - 1 ? 3200 : 1200 + go.length * 550;
+      const ms = i === 0 || i === days.length - 1 && go.length < 2 ? 3200 : (roadHead() > 0 ? 3000 : 1200) + go.length * 550;
       walked = still ? 1 : clamp((now - t0) / ms);
       const goal = still ? -.12 : -.34 + .5 * scrolled + drag + hover;
       yaw += (goal - yaw) * (still ? 1 : .09);
