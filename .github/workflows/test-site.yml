@@ -70,8 +70,8 @@ jobs:
           echo "--- In the test folder before this run ---"; echo "$listing"
           if [ "$LIST_ONLY" = true ]; then exit 0; fi
           if [ "$CLEAN" = true ]; then
-            # the server's own robots.txt, certificate folder and cgi-bin are left alone
-            run_ftp "mirror -R --delete --transfer-all --parallel=2 --no-perms --exclude '^robots\.txt$' --exclude '^\.well-known/' --exclude '^cgi-bin/' --exclude '^\.ftpquota$' _site/ ./"
+            # the server's own robots.txt, certificate folder and cgi-bin are left alone, as are files that are not this website
+            run_ftp "mirror -R --delete --transfer-all --parallel=2 --no-perms --exclude '^robots\.txt$' --exclude '^\.well-known/' --exclude '^cgi-bin/' --exclude '^\.ftpquota$' --exclude '^holidayhomesmanali/' --exclude '^holiday_homes_manali\.zip$' _site/ ./"
           else
             # adds and replaces files; deletes nothing on the server
             run_ftp "mirror -R --parallel=2 --no-perms _site/ ./"
