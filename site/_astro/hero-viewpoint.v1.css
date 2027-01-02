@@ -1,0 +1,14 @@
+/* Kullu Valley day rides banner: title in the open sky, riders and mountains clear below it */
+.hero-page.view{align-content:start;min-height:min(95svh,64vw);padding-top:calc(var(--head) + var(--nav) + 34px);padding-bottom:84px;gap:10px}
+.hero-page.view>.ph{--focus:50% 74%!important}
+.hero-page.view:not(.sky) .shade:after{background:linear-gradient(#1313138c,#13131338 32%,#13131300 56%)}
+.hero-page.view>.opener{max-width:none!important;font-size:clamp(38px,4.6vw,92px);line-height:1.02;text-shadow:0 1px 20px #1313138c}
+.hero-page.view>.sub{max-width:none!important;font-size:clamp(17px,1.5vw,26px);line-height:1.35;text-shadow:0 1px 12px #131313b3}
+@media (min-width:900px) and (max-height:780px){
+.hero-page.view{min-height:min(97svh,64vw);padding-top:calc(var(--head) + var(--nav) + 20px);gap:6px}
+.hero-page.view>.ph{--focus:50% 73%!important}
+.hero-page.view>.opener{font-size:clamp(36px,4vw,64px)}
+.hero-page.view>.sub{font-size:20px}}
+@media (max-width:899px){
+.hero-page.view{min-height:min(92svh,820px);padding-top:calc(var(--head) + 40px)}
+.hero-page.view>.ph{--focus:33% 100%!important}}
